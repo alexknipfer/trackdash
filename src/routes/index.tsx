@@ -8,19 +8,12 @@ import { GlassPanel } from '#/components/glass-panel';
 import { Button } from '#/components/ui/button';
 import { getSession } from '#/lib/auth/auth.functions';
 import { authClient } from '#/lib/auth/auth-client';
+import { safeRedirect } from '#/lib/redirect';
 
 const loginSearchSchema = z.object({
 	redirect: z.string().optional(),
 	error: z.string().optional()
 });
-
-function safeRedirect(value: string | undefined): string {
-	if (value?.startsWith('/') && !value.startsWith('//')) {
-		return value;
-	}
-
-	return '/dashboard';
-}
 
 export const Route = createFileRoute('/')({
 	validateSearch: (search) => loginSearchSchema.parse(search),
@@ -47,9 +40,9 @@ function LoginPage() {
 
 			<div className="relative w-full max-w-[430px]">
 				<GlassPanel className="px-6 py-8 sm:px-8 sm:py-9" radius="hero">
-					<div className="flex items-center justify-between gap-4">
+					<div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
 						<TrackdashMark size="lg" />
-						<span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--glass-stroke)] bg-[var(--glass-fill-soft)] px-2.5 py-1 font-semibold text-[0.65rem] text-[var(--muted-foreground)] uppercase tracking-[0.12em]">
+						<span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--glass-stroke)] bg-[var(--glass-fill-soft)] px-2.5 py-1 font-semibold text-[0.65rem] text-[var(--muted-foreground)] uppercase tracking-[0.12em]">
 							<LockKeyhole className="size-3" aria-hidden="true" />
 							Private
 						</span>

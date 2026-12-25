@@ -10,7 +10,11 @@ type Props = {
 const sizes = {
 	sm: { mark: 'size-7 rounded-[0.65rem]', icon: 'size-4', word: 'text-lg' },
 	md: { mark: 'size-9 rounded-[0.8rem]', icon: 'size-5', word: 'text-xl' },
-	lg: { mark: 'size-12 rounded-[1rem]', icon: 'size-6', word: 'text-3xl' }
+	lg: {
+		mark: 'size-9 rounded-[0.8rem] sm:size-12 sm:rounded-[1rem]',
+		icon: 'size-5 sm:size-6',
+		word: 'text-lg min-[360px]:text-xl sm:text-3xl'
+	}
 } as const;
 
 export function TrackdashMark({
@@ -39,7 +43,7 @@ export function TrackdashMark({
 			{!iconOnly && (
 				<span
 					className={cn(
-						'brand-word font-semibold lowercase tracking-[-0.045em]',
+						'brand-word whitespace-nowrap font-semibold lowercase tracking-[-0.045em]',
 						scale.word
 					)}
 				>
