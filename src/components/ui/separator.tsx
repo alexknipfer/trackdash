@@ -1,23 +1,19 @@
-import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
+import { Separator as UISeparator } from '@ui-sdk/react/separator';
+import type { ComponentProps } from 'react';
+import { cn } from '#/lib/utils';
 
-import { cn } from '@/lib/utils';
+type Props = Omit<ComponentProps<typeof UISeparator>, 'className'> & {
+	className?: string;
+};
 
-function Separator({
-	className,
-	orientation = 'horizontal',
-	...props
-}: SeparatorPrimitive.Props) {
+export function Separator({ className, ...props }: Props) {
 	return (
-		<SeparatorPrimitive
-			data-slot="separator"
-			orientation={orientation}
+		<UISeparator
 			className={cn(
-				'shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch',
+				'ui-separator shrink-0 bg-[var(--border)] data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',
 				className
 			)}
 			{...props}
 		/>
 	);
 }
-
-export { Separator };

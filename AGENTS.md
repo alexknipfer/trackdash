@@ -1,375 +1,191 @@
-# TrackDash - Agent Guide
+# AGENTS.md
 
-## Project Overview
+## Project overview
 
-TrackDash is a Spotify analytics dashboard built with TanStack Start. It provides users with insights into their top artists, tracks, and listening habits through the Spotify Web API.
+trackdash is a Spotify analytics dashboard with an iOS 26 Liquid Glass visual system. It is a single-page TanStack Start app with server-side rendering, Better Auth’s Spotify provider, and read-only Spotify data. The brand is lowercase **trackdash**.
 
-## Tech Stack
+The old Next.js app (`alexknipfer/spotify-dashboard`) is the feature reference. The artist drawer is replaced by a full artist detail page.
 
-| Category               | Technology                                          |
-| ---------------------- | --------------------------------------------------- |
-| **Framework**          | TanStack Start (React meta-framework)               |
-| **UI Library**         | React 19                                            |
-| **Router**             | TanStack Router (file-based routing)                |
-| **Data Fetching**      | TanStack Query + TanStack Router loaders            |
-| **Styling**            | Tailwind CSS v4                                     |
-| **UI Components**      | Base UI (Radix) + custom shadcn/ui-style components |
-| **Auth**               | Better Auth with Spotify OAuth                      |
-| **HTTP Client**        | ky                                                  |
-| **Icons**              | Lucide React                                        |
-| **Build Tool**         | Vite                                                |
-| **Package Manager**    | pnpm                                                |
-| **Linting/Formatting** | Biome                                               |
-| **Testing**            | Vitest                                              |
-| **Environment**        | T3 Env (@t3-oss/env-core)                           |
+## Stack
 
-## Project Structure
+| Layer | Package / choice |
+| --- | --- |
+| UI runtime | React 19.3 |
+| App framework | TanStack Start 1.170 (Vite 8) |
+| Routing | TanStack Router 1.172, file-based |
+| Server state | TanStack Query 5.108 + `@tanstack/react-router-ssr-query` |
+| Components | `@ui-sdk/react` and `@ui-sdk/core` |
+| Styling | Tailwind CSS 4.3 plus custom glass CSS in `src/styles.css` |
+| Auth | Better Auth 1.7 with Spotify social login |
+| Validation | Zod 4 |
+| HTTP | ky 2 (server only) |
+| Icons | lucide-react |
+| Tests | Vitest 5 + jsdom |
+| Lint/format | Biome 2.6 (tabs, single quotes, no trailing commas) |
+| Types | TypeScript 5.9 (pinned) |
 
-```
-/Users/alexanderknipfer/Projects/trackdash/
-├── src/
-│   ├── components/           # React components
-│   │   ├── ui/              # Reusable UI components (Button, Card, etc.)
-│   │   └── *.tsx            # Feature components (AvatarDropdown, ThemeToggle)
-│   ├── routes/              # File-based routes (TanStack Router)
-│   │   ├── __root.tsx       # Root layout with HTML shell
-│   │   ├── _protected.tsx   # Protected route layout wrapper
-│   │   ├── _protected.dashboard.tsx  # Dashboard page
-│   │   ├── index.tsx        # Landing/login page
-│   │   └── api/auth/$.ts    # Better Auth API handler
-│   ├── lib/                 # Utilities and core logic
-│   │   ├── auth/            # Authentication logic
-│   │   │   ├── auth.server.ts    # Better Auth server config
-│   │   │   ├── auth-client.ts    # Better Auth client
-│   │   │   └── auth.functions.ts # Server functions for auth
-│   │   ├── spotify/         # Spotify API integration
-│   │   │   ├── spotify.server.ts    # Spotify API client
-│   │   │   └── spotify.functions.ts # Server functions
-│   │   ├── middleware.ts    # Server function middleware
-│   │   └── utils.ts         # Utility functions (cn, etc.)
-│   ├── env/                 # Environment configuration
-│   │   ├── env.client.ts    # Client-side env vars (VITE_*)
-│   │   └── env.server.ts    # Server-side env vars
-│   ├── types/               # TypeScript type definitions
-│   │   └── spotify.ts       # Spotify API types
-│   ├── styles.css           # Global styles with Tailwind
-│   ├── router.tsx           # Router configuration
-│   └── routeTree.gen.ts     # Auto-generated route tree (DO NOT EDIT)
-├── public/                  # Static assets
-├── vite.config.ts           # Vite configuration
-├── tsconfig.json            # TypeScript configuration
-├── biome.json               # Biome linting/formatting config
-├── components.json          # shadcn/ui configuration
-└── package.json             # Dependencies and scripts
+## Structure
+
+```text
+src/
+  components/
+    brand/               TrackdashMark, SpotifyMark (hand-authored SVG)
+    charts/              AudioFeaturesRadar (hand-built SVG)
+    ui/                  Styled ui-sdk wrappers, one file per entry
+    *.tsx                Shell, cards, rows, states, skeletons
+  hooks/                 useHydrated
+  lib/
+    auth/                Better Auth client, server instance, session fns
+    spotify/
+      spotify.server.ts     Authorized ky client + endpoint functions
+      spotify.functions.ts  createServerFn wrappers with Zod validators
+      queries.ts            Query keys + query/infinite-query options
+    glass-lens.ts        Edge refraction for floating glass bars
+    format.ts            Duration, number, date, text, image helpers
+    theme.ts             Theme store, useTheme, getResolvedTheme
+    utils.ts             cn()
+  routes/                TanStack file routes
+  types/spotify.ts       Zod schemas, inferred types, key helpers
+  styles.css             Design tokens, glass recipes, fallbacks
 ```
 
-## Naming Conventions
+## Route map
 
-### Files
+| Path | File |
+| --- | --- |
+| `/` | `index.tsx` (login) |
+| `/dashboard` | `_protected.dashboard.index.tsx` |
+| `/dashboard/artists` | `_protected.dashboard.artists.index.tsx` |
+| `/dashboard/artists/$artistId` | `_protected.dashboard.artists.$artistId.tsx` |
+| `/dashboard/tracks` | `_protected.dashboard.tracks.index.tsx` |
+| `/dashboard/tracks/$trackId` | `_protected.dashboard.tracks.$trackId.tsx` |
+| `/dashboard/playlists` | `_protected.dashboard.playlists.index.tsx` |
+| `/dashboard/playlists/$playlistId` | `_protected.dashboard.playlists.$playlistId.tsx` |
+| `/dashboard/recent` | `_protected.dashboard.recent.tsx` |
+| `/dashboard/profile` | `_protected.dashboard.profile.tsx` |
 
-- **Routes**: Use TanStack Router conventions
-  - `__root.tsx` - Root layout
-  - `_protected.tsx` - Layout prefix with underscore
-  - `_protected.dashboard.tsx` - Route with layout prefix
-  - `$.ts` - Catch-all route segments
-- **Components**: PascalCase (e.g., `Button.tsx`, `AvatarDropdown.tsx`)
-- **Utilities**: camelCase (e.g., `utils.ts`, `auth.server.ts`)
-- **Server Files**: Use `.server.ts` suffix for server-only code
-- **Functions**: Use `.functions.ts` for server function definitions
+`src/routes/_protected.tsx` owns the auth guard and app shell. `src/routeTree.gen.ts` is generated by the TanStack router plugin — never edit it by hand.
 
-### Imports
+## Naming conventions
 
-- Use `#/*` alias for all source imports (configured in `package.json` and `tsconfig.json`)
-- Use `@/*` alias for shadcn/ui components (maps to `#/*`)
+- Files and directories: kebab-case (`now-playing.tsx`, `audio-features-radar.tsx`).
+- Components: PascalCase named exports; route files also export `Route`.
+- Query keys: tuple-shaped factories in `queryKeys` (`['top-artists', range]`).
+- Server functions: verb-first names (`getArtistDetails`, `getPlaylistTracksPage`).
+- CSS classes: `glass*` for recipes, `ui-*` for styled ui-sdk parts, and component prefixes (`track-row__title`, `tab-bar__icon`).
+- Spotify-friendly dates and durations go through `src/lib/format.ts`.
 
-```typescript
-// Preferred
-import { Button } from "#/components/ui/button";
-import { cn } from "#/lib/utils";
-import type { SpotifyTrack } from "#/types/spotify";
+## ui-sdk usage
 
-// For shadcn/ui internal references (legacy support)
-import { cn } from "@/lib/utils";
+**Before using ui-sdk, follow the ui-sdk skill if it's installed, and read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read `rendering.md` next to it.**
+
+Rules:
+
+- Import each component from its own entry. There is no root import:
+  - `@ui-sdk/react/button`
+  - `@ui-sdk/react/menu`
+  - `@ui-sdk/react/segmented-control`
+  - `@ui-sdk/react/avatar`
+  - `@ui-sdk/react/separator`
+  - `@ui-sdk/react/tooltip`
+  - `@ui-sdk/react/progress`
+- All interactive behavior belongs to ui-sdk: buttons (including pending async actions), menus, segmented controls, avatars, separators, tooltips, and progress.
+- Style through documented `data-slot` and state attributes (`data-pending`, `data-highlighted`, `data-checked`, `data-visible`, `data-starting-style`, `data-ending-style`) and documented indicator CSS variables. Never invent data attributes.
+- Wrappers in `src/components/ui` forward `className`, call `cn`, and expose only the variants the app uses. No `cva`.
+- Native `<Link>`, `<a>`, and ui-sdk `render` props are the only non-ui-sdk interactive elements. Icon-only controls need `aria-label` and a tooltip.
+- The only hand-rolled progress root allowed is a `role="progressbar"` div; prefer ui-sdk Progress.
+- Menu content renders in a portal. SSR tests must not assert on menu content markup.
+
+## Glass design system rules
+
+- Tokens live in `:root` / `.dark` and are mapped into Tailwind via `@theme inline`. Use `var(--foreground)`, `var(--muted-foreground)`, `var(--glass-fill)`, etc., rather than hard-coded colors.
+- Recipes are defined once: `glass`, `glass-chrome`, `glass-subtle`, `glass-interactive`. Compose them; don’t re-implement blur/border/shadow.
+- No more than one level of glass-on-glass. Dense rows use translucent fills, not nested blur.
+- Concentric radii: page panels 28px, hero panels 32px, list rows 20px, covers 24px, artists circular, controls pill.
+- In light mode, ambient color comes from actual artwork. `AmbientBackdrop` accepts up to three images, blurs them at 64px, evens out their tone with `--ambient-tone`, and puts a scrim above.
+- Keep text out of the artwork layer; the scrim protects 4.5:1 body contrast.
+- Mandatory fallbacks: no-backdrop-filter, `prefers-reduced-transparency`, `prefers-contrast`, `prefers-reduced-motion`. Do not remove them.
+- Motion is 180–320ms with `cubic-bezier(0.22, 1, 0.36, 1)`. No animation library.
+- Keep fills translucent: the backdrop supplies the color. Lower contrast in the `--ambient-tone` / `--glass-chrome-tone` filters protects text, so re-check white and black artwork when changing them.
+- Floating bars (header capsules, tab bar, now playing) take `ref={glassLens}` from `src/lib/glass-lens.ts`, which refracts content at the edges in Chromium and falls back to plain blur elsewhere. Don’t use it on page panels.
+- Only floating controls are liquid glass (`glass-chrome`, tab bar, now playing, menus). Content panels are borderless translucent fills. Don’t outline surfaces; glass edges come from `--glass-edge`.
+- Dark mode uses a flat background with no ambient artwork. No pointer-following effects.
+
+## Server functions and queries
+
+- Server functions live in `src/lib/spotify/spotify.functions.ts`; each has a Zod validator via `.validator(...)`.
+- Server-only Spotify code stays in `.server.ts`. Never import it from a component.
+- `getDashboardData` and `getAccountSummary` use `Promise.all` to avoid waterfalls.
+- `SpotifyApiError` carries `status` and `code`. A 401 surfaces a reconnect message; audio-features 403/404 return `null`.
+- Query options live in `queries.ts`. Use stable tuple keys.
+- Loaders call `context.queryClient.ensureQueryData(...)`. Detail loaders return the data so `head` can use it.
+- Infinite pages: loader fetches page 0, component passes `initialData: { pages: [first], pageParams: [0] }`. “Load more” is a ui-sdk Button whose `onClick` returns `fetchNextPage()`.
+- Never log tokens or full Spotify payloads.
+- Session-dependent Spotify work runs only through server functions.
+
+## Spotify API notes
+
+- Audio features are unavailable to apps created after 27 Nov 2024. Handle `null` everywhere and keep the rest of the track page useful.
+- `currently-playing` returns `204` when idle.
+- Images may have null `height` / `width`.
+- Playlist `description` and `public` can be null; playlist `followers` may be absent.
+- Playlist track entries may have a null `track` (removed) or null `added_by`; filter null tracks in the UI.
+- Recently played `context` is nullable.
+- Requested scopes are read-only: `user-read-email`, `user-top-read`, `user-follow-read`, `user-read-recently-played`, `playlist-read-private`, `user-read-currently-playing`.
+
+## Environment
+
+`.env` (never commit):
+
+```dotenv
+BETTER_AUTH_URL=http://127.0.0.1:3000
+BETTER_AUTH_SECRET=<random secret>
+SPOTIFY_CLIENT_ID=<client id>
+SPOTIFY_CLIENT_SECRET=<client secret>
 ```
 
-## Component Patterns
+Spotify redirect URI: `http://127.0.0.1:3000/api/auth/callback/spotify`.
 
-### UI Components
-
-Based on shadcn/ui + Base UI patterns:
-
-```typescript
-import { Button as ButtonPrimitive } from '@base-ui/react/button';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '#/lib/utils';
-
-const buttonVariants = cva(
-  // Base styles
-  "inline-flex items-center justify-center...",
-  {
-    variants: {
-      variant: { default: '...', outline: '...' },
-      size: { default: '...', sm: '...' }
-    },
-    defaultVariants: { variant: 'default', size: 'default' }
-  }
-);
-
-function Button({ className, variant, size, ...props }: Props) {
-  return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  );
-}
-```
-
-### Route Components
-
-```typescript
-import { createFileRoute } from "@tanstack/react-router";
-
-export const Route = createFileRoute("/_protected/dashboard")({
-  loader: async () => getTopStats(),
-  component: RouteComponent,
-});
-
-function RouteComponent() {
-  const data = Route.useLoaderData();
-  // ...
-}
-```
-
-## Server Functions Pattern
-
-### Creating Server Functions
-
-```typescript
-import { createServerFn } from "@tanstack/react-start";
-import { createMiddleware } from "@tanstack/react-start";
-
-// Middleware
-export const authorizeMiddleware = createMiddleware({
-  type: "function",
-}).server(async ({ next }) => {
-  const session = await ensureSession();
-  return next({ context: { session } });
-});
-
-// Server function with middleware
-export const getTopStats = createServerFn({ method: "GET" })
-  .middleware([authorizeMiddleware, spotifyClientMiddleware])
-  .handler(async ({ context }) => {
-    const data = await context.spotifyClient.getUsersTopTracks();
-    return data;
-  });
-```
-
-### Calling Server Functions
-
-```typescript
-// In loader
-loader: async () => getTopStats();
-
-// In component
-const data = Route.useLoaderData();
-```
-
-## Environment Variables
-
-### Client-Side (VITE\_\*)
-
-Located in `src/env/env.client.ts`:
-
-```typescript
-export const env = createEnv({
-  clientPrefix: "VITE_",
-  client: {
-    VITE_APP_TITLE: z.string().min(1).optional(),
-  },
-  runtimeEnv: import.meta.env,
-});
-```
-
-### Server-Side
-
-Located in `src/env/env.server.ts`:
-
-```typescript
-export const env = createEnv({
-  server: {
-    SPOTIFY_CLIENT_ID: z.string().min(1),
-    SPOTIFY_CLIENT_SECRET: z.string().min(1),
-  },
-  runtimeEnv: process.env,
-});
-```
+Client env is validated in `src/env/env.client.ts`; server env in `src/env/env.server.ts`.
 
 ## Scripts
 
 ```bash
-# Development
-pnpm dev              # Start dev server on port 3000
-
-# Building
-pnpm build            # Build for production
-pnpm preview          # Preview production build
-
-# Testing
-pnpm test             # Run Vitest
-
-# Code Quality
-pnpm lint             # Run Biome linter
-pnpm format           # Run Biome formatter
-pnpm check            # Run Biome check (lint + format)
+pnpm dev
+pnpm build
+pnpm preview
+pnpm typecheck
+pnpm test
+pnpm check
+pnpm format
+pnpm lint
 ```
 
-## Key Dependencies
+## Verification commands
 
-### Core
-
-- `@tanstack/react-start` - Meta-framework
-- `@tanstack/react-router` - File-based routing
-- `@tanstack/react-query` - Data fetching
-- `react` / `react-dom` ^19.2.0
-
-### UI
-
-- `@base-ui/react` - Headless UI components
-- `tailwindcss` ^4.1.18 - CSS framework (v4 syntax)
-- `class-variance-authority` - Component variants
-- `clsx` + `tailwind-merge` - Conditional classes
-- `lucide-react` - Icons
-
-### Auth & API
-
-- `better-auth` - Authentication
-- `ky` - HTTP client
-- `zod` - Schema validation
-
-### Dev Tools
-
-- `@biomejs/biome` - Linting/formatting
-- `vitest` - Testing
-- `typescript` ^5.7.2
-
-## Tailwind CSS v4 Configuration
-
-Uses the new Tailwind v4 CSS-based configuration:
-
-```css
-/* src/styles.css */
-@import "tailwindcss";
-@plugin '@tailwindcss/typography';
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --background: oklch(0.9797 0.0026 286.3509);
-  /* ... CSS variables for theming */
-}
-
-@theme inline {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --color-background: var(--background);
-  /* ... theme mappings */
-}
-```
-
-## Authentication Flow
-
-1. **Setup**: Better Auth with Spotify OAuth provider
-2. **Login**: `authClient.signIn.social({ provider: 'spotify' })`
-3. **Session**: Retrieved via `getSession()` server function
-4. **Protection**: Routes use `beforeLoad` to check session
-5. **API**: `/api/auth/$` catch-all route handles auth requests
-
-### Protected Routes
-
-```typescript
-export const Route = createFileRoute("/_protected")({
-  beforeLoad: async ({ location }) => {
-    const session = await getSession();
-    if (!session) {
-      throw redirect({ to: "/", search: { redirect: location.href } });
-    }
-    return { user: session.user };
-  },
-});
-```
-
-## Common Patterns
-
-### Conditional Classes
-
-```typescript
-import { cn } from '#/lib/utils';
-
-className={cn(
-  "base-classes",
-  variant === 'primary' && "primary-classes",
-  isActive && "active-classes",
-  className
-)}
-```
-
-### Loading Data
-
-```typescript
-// Route with loader
-export const Route = createFileRoute("/dashboard")({
-  loader: async () => {
-    const data = await fetchData();
-    return data;
-  },
-  component: Dashboard,
-});
-
-// Access in component
-const data = Route.useLoaderData();
-```
-
-### Server-Side Spotify API
-
-```typescript
-// Create authorized client
-const client = await createSpotifyApiClient();
-const tracks = await client.getUsersTopTracks({ limit: 10 });
-```
-
-## Testing
-
-Uses Vitest with jsdom for unit testing:
+Run from the repository root:
 
 ```bash
+pnpm install
+pnpm exec tsc --noEmit
+pnpm check
 pnpm test
+pnpm build
 ```
 
-Test files should be placed alongside components or in a `__tests__` directory.
+Static audits:
 
-## Important Files to Ignore
+```bash
+rg -n "@ui-sdk/react/" src | sort                                   # per-entry imports
+rg -n "backdrop-filter" src/styles.css                              # glass recipes exist
+```
 
-- `src/routeTree.gen.ts` - Auto-generated by TanStack Router
-- `src/styles.css` - Contains generated Tailwind content (formatting skipped)
-- `.tanstack/` - Build cache
-- `.nitro/` - Nitro build output
+Authenticated pages need real Spotify OAuth. Without it, rely on build, unit, and SSR checks and state that authenticated visual QA was not possible.
 
-## Development Tips
+## Gotchas
 
-1. **Route changes**: The router auto-generates `routeTree.gen.ts` when routes change
-2. **Server functions**: Must use `.server.ts` or be in server context
-3. **Environment**: Always use T3 Env for type-safe env vars
-4. **Components**: Use `cn()` for conditional class merging
-5. **Icons**: Use Lucide React icons exclusively
-6. **Styling**: Use Tailwind v4 CSS variable theming
-
-## External Integrations
-
-### Spotify Web API
-
-- OAuth scopes: `user-read-email`, `user-top-read`, `user-follow-read`, `user-read-recently-played`, `playlist-read-private`, `user-read-currently-playing`
-- Access tokens managed by Better Auth
-- API client in `src/lib/spotify/spotify.server.ts`
+- `pnpm-workspace.yaml` holds `allowBuilds`; pnpm 12 no longer reads the `pnpm` field in `package.json`.
+- Vitest uses `vitest.config.ts`; Vite uses `vite.config.ts`.
+- Do not add `@tanstack/react-router` devtools twice; the Query devtools panel is wired next to the router panel in development.
+- The `darkreader-lock` meta tag in `__root.tsx` stops the Dark Reader extension from rewriting server HTML and causing hydration errors. Keep it.
+- `useHydrated` gates timezone formatting, theme controls, and the now-playing query to keep SSR and hydration identical.
