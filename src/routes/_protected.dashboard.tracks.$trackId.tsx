@@ -10,6 +10,7 @@ import {
 	TrendingUp
 } from 'lucide-react';
 import { Fragment } from 'react';
+import { z } from 'zod';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
 import { SpotifyMark } from '#/components/brand/spotify-mark';
 import { AudioFeaturesRadar } from '#/components/charts/audio-features-radar';
@@ -24,9 +25,14 @@ import {
 	millisToMinutesAndSeconds
 } from '#/lib/format';
 import { trackQuery } from '#/lib/spotify/queries';
-import { describeKey } from '#/types/spotify';
+import { describeKey, spotifyTimeRangeSchema } from '#/types/spotify';
+
+const detailSearchSchema = z.object({
+	time_range: spotifyTimeRangeSchema.optional()
+});
 
 export const Route = createFileRoute('/_protected/dashboard/tracks/$trackId')({
+	validateSearch: (search) => detailSearchSchema.parse(search),
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context, params }) =>
@@ -41,6 +47,7 @@ export const Route = createFileRoute('/_protected/dashboard/tracks/$trackId')({
 
 function TrackDetailPage() {
 	const { trackId } = Route.useParams();
+	const { time_range } = Route.useSearch();
 	const { data } = useQuery(trackQuery(trackId));
 
 	if (!data) {
@@ -59,7 +66,7 @@ function TrackDetailPage() {
 			<div className="space-y-4">
 				<Link
 					className="inline-flex items-center gap-1.5 text-[0.8rem] font-semibold text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
-					search={{ time_range: 'long_term' }}
+					search={{ time_range: time_range ?? 'long_term' }}
 					to="/dashboard/tracks"
 				>
 					<ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -95,6 +102,7 @@ function TrackDetailPage() {
 												<Link
 													className="font-semibold text-[var(--foreground)] underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-current"
 													params={{ artistId: artist.id }}
+													search={{ time_range }}
 													to="/dashboard/artists/$artistId"
 												>
 													{artist.name}

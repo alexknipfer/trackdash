@@ -3,5 +3,10 @@ allowBuilds:
   '@tailwindcss/oxide': true
   esbuild: true
   lightningcss: true
+
+# Vite 8.4.6 is the current release required by the TanStack Start 1.170 peer
+# graph and was published inside pnpm's minimum-release-age window (Dec 24
+# 2026). The lockfile pins the exact integrity hash; remove this exemption
+# once the release ages past the policy cutoff.
 minimumReleaseAgeExclude:
   - vite@8.4.6

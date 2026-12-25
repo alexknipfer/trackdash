@@ -11,7 +11,7 @@ type Props = {
 };
 
 export function PlaylistCard({ playlist, className }: Props) {
-	const image = getImageBySize(playlist.images, 480);
+	const image = getImageBySize(playlist.images, 300);
 	const owner = playlist.owner.display_name || 'Spotify';
 
 	return (
@@ -26,10 +26,10 @@ export function PlaylistCard({ playlist, className }: Props) {
 						<img
 							alt={`${playlist.name} cover`}
 							className="playlist-card__art"
-							height={480}
+							height={300}
 							loading="lazy"
 							src={image}
-							width={480}
+							width={300}
 						/>
 					) : (
 						<span className="playlist-card__art playlist-card__art--empty">

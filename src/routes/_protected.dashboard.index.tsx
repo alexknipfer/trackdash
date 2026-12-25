@@ -83,9 +83,9 @@ function OverviewPage() {
 							<p className="font-semibold text-[0.66rem] text-[var(--muted-foreground)] uppercase tracking-[0.14em]">
 								{profile.email}
 							</p>
-							<h1 className="mt-1 font-semibold text-[clamp(1.7rem,5vw,2.5rem)] leading-[1.02] tracking-[-0.035em]">
+							<h2 className="mt-1 font-semibold text-[clamp(1.7rem,5vw,2.5rem)] leading-[1.02] tracking-[-0.035em]">
 								{name}
-							</h1>
+							</h2>
 							<p className="mt-2 text-[0.9rem] text-[var(--muted-foreground)]">
 								{formatNumber(profile.followers.total)} followers ·{' '}
 								{formatNumber(followingCount)} following ·{' '}
