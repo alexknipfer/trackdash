@@ -74,7 +74,7 @@ function OverviewPage() {
 
 				<GlassPanel className="overflow-hidden" radius="hero">
 					<div className="hero-panel">
-						<Avatar className="size-20 border border-[var(--glass-stroke)] shadow-[0_18px_36px_-18px_rgba(0,0,0,0.6)] sm:size-24">
+						<Avatar className="size-20 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.6)] sm:size-24">
 							{avatar ? <AvatarImage src={avatar} alt="" /> : null}
 							<AvatarFallback>{getInitials(name)}</AvatarFallback>
 						</Avatar>

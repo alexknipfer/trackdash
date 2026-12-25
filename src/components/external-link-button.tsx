@@ -20,7 +20,7 @@ export function ExternalLinkButton({ href, label, className }: Props) {
 					<a
 						aria-label={label}
 						className={cn(
-							'ui-btn ui-btn--ghost ui-btn--icon-sm border border-[var(--glass-stroke)] bg-[var(--glass-fill)] text-[var(--foreground)] backdrop-blur-md',
+							'ui-btn ui-btn--ghost ui-btn--icon-sm bg-[var(--glass-fill-strong)] text-[var(--foreground)] backdrop-blur-md',
 							className
 						)}
 						href={href}

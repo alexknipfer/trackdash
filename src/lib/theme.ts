@@ -105,6 +105,10 @@ export function getResolvedTheme(): ResolvedTheme {
 	return resolve(mode);
 }
 
+export function getServerResolvedTheme(): ResolvedTheme {
+	return 'light';
+}
+
 export function setTheme(nextMode: ThemeMode) {
 	init();
 	mode = nextMode;
@@ -141,9 +145,15 @@ export function useTheme(): ThemeController {
 		getServerSnapshot
 	);
 
+	const resolvedTheme = useSyncExternalStore(
+		subscribe,
+		getResolvedTheme,
+		getServerResolvedTheme
+	);
+
 	return {
 		mode: currentMode,
-		resolvedTheme: resolve(currentMode),
+		resolvedTheme,
 		setTheme
 	};
 }

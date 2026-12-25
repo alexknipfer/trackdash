@@ -16,7 +16,7 @@ export function millisToMinutesAndSeconds(millis: number): string {
 	return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 }
 
-export function formatNumber(value: number, locale?: string): string {
+export function formatNumber(value: number, locale = 'en-US'): string {
 	if (!Number.isFinite(value)) {
 		return '0';
 	}
@@ -26,7 +26,7 @@ export function formatNumber(value: number, locale?: string): string {
 	}).format(value);
 }
 
-export function formatCompactNumber(value: number, locale?: string): string {
+export function formatCompactNumber(value: number, locale = 'en-US'): string {
 	if (!Number.isFinite(value)) {
 		return '0';
 	}

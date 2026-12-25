@@ -1,9 +1,10 @@
 import { Link } from '@tanstack/react-router';
 import { primaryNav } from '#/components/nav-items';
+import { glassLens } from '#/lib/glass-lens';
 
 export function TabBar() {
 	return (
-		<nav aria-label="Primary" className="tab-bar md:hidden">
+		<nav aria-label="Primary" className="tab-bar md:hidden" ref={glassLens}>
 			<ul className="tab-bar__list">
 				{primaryNav.map((item) => (
 					<li key={item.to} className="flex-1">

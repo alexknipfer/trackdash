@@ -26,6 +26,12 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			{
 				charSet: 'utf-8'
 			},
+			// Dark Reader rewrites the server HTML before hydration; trackdash has
+			// its own dark theme, so opt out.
+			{
+				name: 'darkreader-lock',
+				content: 'true'
+			},
 			{
 				name: 'viewport',
 				content: 'width=device-width, initial-scale=1, viewport-fit=cover'
@@ -45,7 +51,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			{
 				name: 'theme-color',
 				media: '(prefers-color-scheme: dark)',
-				content: '#0a0b11'
+				content: '#0a0a0b'
 			},
 			{
 				property: 'og:type',

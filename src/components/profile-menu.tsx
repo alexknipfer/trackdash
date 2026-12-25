@@ -73,7 +73,7 @@ export function ProfileMenu({ user, className }: Props) {
 				className={cn('profile-menu-trigger', className)}
 				title="Account menu"
 			>
-				<Avatar className="size-9 border border-[var(--glass-stroke)]">
+				<Avatar className="size-10">
 					{user.image ? <AvatarImage src={user.image} alt="" /> : null}
 					<AvatarFallback>{getInitials(name)}</AvatarFallback>
 				</Avatar>

@@ -1,5 +1,4 @@
 import type { ComponentProps } from 'react';
-import { useSpecularHighlight } from '#/hooks/use-specular-highlight';
 import { cn } from '#/lib/utils';
 
 type Tone = 'default' | 'subtle' | 'chrome';
@@ -7,7 +6,6 @@ type Tone = 'default' | 'subtle' | 'chrome';
 type Props = ComponentProps<'section'> & {
 	tone?: Tone;
 	radius?: 'panel' | 'hero' | 'row';
-	specular?: boolean;
 	interactive?: boolean;
 };
 
@@ -27,20 +25,15 @@ export function GlassPanel({
 	className,
 	tone = 'default',
 	radius = 'panel',
-	specular = true,
 	interactive = false,
 	children,
 	...props
 }: Props) {
-	const ref = useSpecularHighlight<HTMLElement>();
-
 	return (
 		<section
-			ref={ref}
 			className={cn(
 				toneClass[tone],
 				radiusClass[radius],
-				specular && 'glass-specular',
 				interactive && 'glass-interactive',
 				className
 			)}

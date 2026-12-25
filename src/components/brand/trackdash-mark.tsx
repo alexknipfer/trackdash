@@ -30,7 +30,7 @@ export function TrackdashMark({
 			<span
 				aria-hidden="true"
 				className={cn(
-					'brand-mark grid shrink-0 place-items-center border border-[var(--glass-stroke)] bg-[var(--brand-mark-fill)] shadow-[inset_0_1px_0_var(--glass-highlight),0_8px_18px_-10px_rgba(0,0,0,0.5)]',
+					'brand-mark grid shrink-0 place-items-center bg-[var(--brand-mark-fill)]',
 					scale.mark
 				)}
 			>

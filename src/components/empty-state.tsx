@@ -20,12 +20,12 @@ export function EmptyState({
 	return (
 		<div
 			className={cn(
-				'glass glass-subtle glass-specular flex flex-col items-center justify-center rounded-[var(--radius-glass)] px-6 py-14 text-center',
+				'glass glass-subtle flex flex-col items-center justify-center rounded-[var(--radius-glass)] px-6 py-14 text-center',
 				className
 			)}
 		>
 			{Icon && (
-				<span className="mb-4 grid size-14 place-items-center rounded-full border border-[var(--glass-stroke)] bg-[var(--glass-fill)] text-[var(--muted-foreground)]">
+				<span className="mb-4 grid size-14 place-items-center rounded-full bg-[var(--control-fill)] text-[var(--muted-foreground)]">
 					<Icon className="size-6" aria-hidden="true" />
 				</span>
 			)}

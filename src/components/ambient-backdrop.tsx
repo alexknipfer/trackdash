@@ -47,10 +47,7 @@ export function AmbientBackdrop({ images, className, drift = true }: Props) {
 					key={image}
 					style={{
 						backgroundImage: `url("${image}")`,
-						opacity: 0.44 - index * 0.06,
-						animationDelay: `${index * 1.8}s`,
-						top: index === 1 ? '-12%' : undefined,
-						left: index === 2 ? '-10%' : undefined
+						animationDelay: `${index * 0.3}s`
 					}}
 				/>
 			))}

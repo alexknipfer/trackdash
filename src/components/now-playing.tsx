@@ -10,6 +10,7 @@ import {
 } from '#/components/ui/progress';
 import { useHydrated } from '#/hooks/use-hydrated';
 import { getImageBySize } from '#/lib/format';
+import { glassLens } from '#/lib/glass-lens';
 import { nowPlayingQuery } from '#/lib/spotify/queries';
 
 export function NowPlaying() {
@@ -58,7 +59,7 @@ export function NowPlaying() {
 	const artists = track.artists.map((artist) => artist.name).join(', ');
 
 	return (
-		<aside className="now-playing" aria-label="Now playing">
+		<aside className="now-playing" aria-label="Now playing" ref={glassLens}>
 			<div className="flex min-w-0 items-center gap-2.5">
 				{track.id ? (
 					<Link

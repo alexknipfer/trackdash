@@ -80,18 +80,22 @@ export function ListPageSkeleton({
 export function GridPageSkeleton({
 	count = 18,
 	circular = true,
-	square = false
+	square = false,
+	withHeader = true
 }: {
 	count?: number;
 	circular?: boolean;
 	square?: boolean;
+	withHeader?: boolean;
 }) {
 	return (
 		<div className="space-y-4">
-			<div className="space-y-3 pb-2">
-				<Skeleton className="h-3 w-24" />
-				<Skeleton className="h-9 w-64 max-w-full" />
-			</div>
+			{withHeader && (
+				<div className="space-y-3 pb-2">
+					<Skeleton className="h-3 w-24" />
+					<Skeleton className="h-9 w-64 max-w-full" />
+				</div>
+			)}
 			<div className="track-grid">
 				{Array.from({ length: count }, (_, index) => (
 					<div className="flex flex-col items-center gap-2" key={index}>

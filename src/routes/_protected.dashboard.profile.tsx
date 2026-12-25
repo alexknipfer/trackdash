@@ -66,7 +66,7 @@ function ProfilePage() {
 
 				<GlassPanel radius="hero">
 					<div className="hero-panel">
-						<Avatar className="size-28 border border-[var(--glass-stroke)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] sm:size-32">
+						<Avatar className="size-28 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] sm:size-32">
 							{avatar ? <AvatarImage src={avatar} alt="" /> : null}
 							<AvatarFallback className="text-2xl">
 								{getInitials(name)}

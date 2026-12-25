@@ -49,7 +49,7 @@ function LoginPage() {
 				<GlassPanel className="px-6 py-8 sm:px-8 sm:py-9" radius="hero">
 					<div className="flex items-center justify-between gap-4">
 						<TrackdashMark size="lg" />
-						<span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--glass-stroke)] bg-[var(--glass-fill-soft)] px-2.5 py-1 font-semibold text-[0.65rem] text-[var(--muted-foreground)] uppercase tracking-[0.12em]">
+						<span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--control-fill)] px-2.5 py-1 font-semibold text-[0.65rem] text-[var(--muted-foreground)] uppercase tracking-[0.12em]">
 							<LockKeyhole className="size-3" aria-hidden="true" />
 							Private
 						</span>

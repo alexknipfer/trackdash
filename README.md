@@ -16,7 +16,7 @@ It is built on the current TanStack Start stack and replaces the old Next.js das
 - **Recently played** — your last 50 plays, grouped by day in your local timezone after hydration.
 - **Profile & settings** — account summary, top genres, appearance controls, and sign-out.
 - **Now playing** — a glass pill with interpolated playback progress, album art, and track links.
-- **Liquid Glass shell** — floating glass header on desktop, floating glass tab bar on mobile, ambient artwork backdrop, specular highlights, and springy press feedback.
+- **Liquid Glass shell** — floating glass capsules on desktop, floating glass tab bar on mobile, ambient artwork backdrop in light mode, and springy press feedback.
 - **Theme** — Light / Auto / Dark, persisted under the existing `theme` key. Auto is the default.
 - **Accessibility fallbacks** — reduced transparency, increased contrast, reduced motion, no-backdrop-filter, and safe-area support.
 
@@ -35,7 +35,7 @@ It is built on the current TanStack Start stack and replaces the old Next.js das
 | Icons | lucide-react |
 | Tooling | Vite 8, Vitest 5, Biome 2.6, TypeScript 5.9 |
 
-TypeScript is pinned to 5.9 because `vite-tsconfig-paths`’ `tsconfck` dependency only declares `typescript@^5`. Everything else tracks the latest compatible release.
+TypeScript is pinned to 5.9. Everything else tracks the latest compatible release.
 
 ## Setup
 
@@ -100,7 +100,7 @@ src/
     brand/             Hand-authored trackdash and Spotify marks
     charts/            SVG audio-features radar
     ui/                Styled ui-sdk wrappers (one per entry)
-  hooks/               useHydrated, useSpecularHighlight
+  hooks/               useHydrated
   lib/
     auth/              Better Auth server/client and session fns
     spotify/           Spotify client, server fns, query options
@@ -134,7 +134,7 @@ Spotify’s `/me/player/currently-playing` endpoint returns `204 No Content` whe
 Everything starts in `src/styles.css`:
 
 - **Tokens** for background, foreground, muted, border, accent (Spotify green), destructive (iOS red), glass fill/stroke/highlight/shadow, ambient colors, `--radius-glass`, and `--radius-pill`, mapped into Tailwind with `@theme inline`.
-- **Recipes**: `glass`, `glass-chrome`, `glass-subtle`, `glass-interactive`, and `glass-specular`. Specular highlights read `--spec-x` / `--spec-y` from a rAF-throttled pointer hook on fine pointers.
+- **Recipes**: `glass`, `glass-chrome`, `glass-subtle`, and `glass-interactive`. Floating controls refract content at their edges; content panels are borderless fills.
 - **Concentric radii**: 28px page panels, 32px heroes, 20px rows, 24px covers, full circles for artists, and pill controls.
 - **Fallbacks**: near-opaque fills without `backdrop-filter`, no blur under `prefers-reduced-transparency`, stronger borders under `prefers-contrast`, and no lift/scale/shimmer under `prefers-reduced-motion`.
 - **One grain layer** from an inline SVG turbulence texture at 3.5% opacity.

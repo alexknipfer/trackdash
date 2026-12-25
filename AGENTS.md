@@ -22,7 +22,7 @@ The old Next.js app (`alexknipfer/spotify-dashboard`) is the feature reference. 
 | Icons | lucide-react |
 | Tests | Vitest 5 + jsdom |
 | Lint/format | Biome 2.6 (tabs, single quotes, no trailing commas) |
-| Types | TypeScript 5.9 (pinned for `tsconfck` peer compatibility) |
+| Types | TypeScript 5.9 (pinned) |
 
 ## Structure
 
@@ -33,13 +33,14 @@ src/
     charts/              AudioFeaturesRadar (hand-built SVG)
     ui/                  Styled ui-sdk wrappers, one file per entry
     *.tsx                Shell, cards, rows, states, skeletons
-  hooks/                 useHydrated, useSpecularHighlight
+  hooks/                 useHydrated
   lib/
     auth/                Better Auth client, server instance, session fns
     spotify/
       spotify.server.ts     Authorized ky client + endpoint functions
       spotify.functions.ts  createServerFn wrappers with Zod validators
       queries.ts            Query keys + query/infinite-query options
+    glass-lens.ts        Edge refraction for floating glass bars
     format.ts            Duration, number, date, text, image helpers
     theme.ts             Theme store, useTheme, getResolvedTheme
     utils.ts             cn()
@@ -98,14 +99,17 @@ Rules:
 ## Glass design system rules
 
 - Tokens live in `:root` / `.dark` and are mapped into Tailwind via `@theme inline`. Use `var(--foreground)`, `var(--muted-foreground)`, `var(--glass-fill)`, etc., rather than hard-coded colors.
-- Recipes are defined once: `glass`, `glass-chrome`, `glass-subtle`, `glass-interactive`, `glass-specular`. Compose them; don’t re-implement blur/border/shadow.
+- Recipes are defined once: `glass`, `glass-chrome`, `glass-subtle`, `glass-interactive`. Compose them; don’t re-implement blur/border/shadow.
 - No more than one level of glass-on-glass. Dense rows use translucent fills, not nested blur.
 - Concentric radii: page panels 28px, hero panels 32px, list rows 20px, covers 24px, artists circular, controls pill.
-- Ambient color comes from actual artwork. `AmbientBackdrop` accepts up to three images, blurs them at 80px, saturates, scales, and puts a scrim above.
+- In light mode, ambient color comes from actual artwork. `AmbientBackdrop` accepts up to three images, blurs them at 64px, evens out their tone with `--ambient-tone`, and puts a scrim above.
 - Keep text out of the artwork layer; the scrim protects 4.5:1 body contrast.
 - Mandatory fallbacks: no-backdrop-filter, `prefers-reduced-transparency`, `prefers-contrast`, `prefers-reduced-motion`. Do not remove them.
 - Motion is 180–320ms with `cubic-bezier(0.22, 1, 0.36, 1)`. No animation library.
-- Specular highlights read `--spec-x` / `--spec-y`; use `useSpecularHighlight` and keep it disabled for coarse pointers and reduced motion.
+- Keep fills translucent: the backdrop supplies the color. Lower contrast in the `--ambient-tone` / `--glass-chrome-tone` filters protects text, so re-check white and black artwork when changing them.
+- Floating bars (header capsules, tab bar, now playing) take `ref={glassLens}` from `src/lib/glass-lens.ts`, which refracts content at the edges in Chromium and falls back to plain blur elsewhere. Don’t use it on page panels.
+- Only floating controls are liquid glass (`glass-chrome`, tab bar, now playing, menus). Content panels are borderless translucent fills. Don’t outline surfaces; glass edges come from `--glass-edge`.
+- Dark mode uses a flat background with no ambient artwork. No pointer-following effects.
 
 ## Server functions and queries
 
@@ -183,4 +187,5 @@ Authenticated pages need real Spotify OAuth. Without it, rely on build, unit, an
 - `pnpm-workspace.yaml` holds `allowBuilds`; pnpm 12 no longer reads the `pnpm` field in `package.json`.
 - Vitest uses `vitest.config.ts`; Vite uses `vite.config.ts`.
 - Do not add `@tanstack/react-router` devtools twice; the Query devtools panel is wired next to the router panel in development.
+- The `darkreader-lock` meta tag in `__root.tsx` stops the Dark Reader extension from rewriting server HTML and causing hydration errors. Keep it.
 - `useHydrated` gates timezone formatting, theme controls, and the now-playing query to keep SSR and hydration identical.

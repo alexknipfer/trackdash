@@ -11,7 +11,7 @@
 	--background: oklch(0.975 0.004 290);
 	--foreground: oklch(0.17 0.012 280);
 	--muted: oklch(0.94 0.006 286);
-	--muted-foreground: oklch(0.47 0.012 280);
+	--muted-foreground: oklch(0.4 0.014 280);
 	--border: color-mix(in srgb, oklch(0.2 0.012 280) 12%, transparent);
 	--accent: #1ed760;
 	--accent-foreground: #04220f;
@@ -19,15 +19,21 @@
 	--destructive-foreground: #ffffff;
 	--ring: #1ed760;
 
-	--glass-fill: color-mix(in srgb, white 62%, transparent);
-	--glass-fill-strong: color-mix(in srgb, white 82%, transparent);
-	--glass-fill-soft: color-mix(in srgb, white 40%, transparent);
-	--glass-stroke: color-mix(in srgb, white 74%, transparent);
-	--glass-highlight: color-mix(in srgb, white 92%, transparent);
-	--glass-shade: color-mix(in srgb, #1b2035 9%, transparent);
-	--glass-shadow:
-		0 24px 70px -28px rgba(24, 20, 48, 0.4),
-		0 10px 28px -16px rgba(24, 20, 48, 0.26);
+	--glass-fill: color-mix(in srgb, white 46%, transparent);
+	--glass-fill-chrome: color-mix(in srgb, white 36%, transparent);
+	--glass-chrome-tone: contrast(0.5) brightness(1.25) saturate(2.6);
+	--chrome-label: color-mix(in oklab, var(--foreground) 75%, var(--muted-foreground));
+	--glass-fill-strong: color-mix(in srgb, white 68%, transparent);
+	--glass-fill-soft: color-mix(in srgb, white 38%, transparent);
+	--glass-stroke: transparent;
+	--glass-highlight: transparent;
+	--control-fill: color-mix(in srgb, white 46%, transparent);
+	--glass-rim: white;
+	--glass-edge:
+		inset 1.5px 1.5px 1px -1.5px var(--glass-rim),
+		inset -1.5px -1.5px 1px -1.5px var(--glass-rim),
+		inset 0 0 10px color-mix(in srgb, white 55%, transparent);
+	--glass-shadow: 0 8px 30px -12px rgba(24, 20, 48, 0.16);
 	--glass-shadow-lift:
 		0 34px 84px -26px rgba(24, 20, 48, 0.48),
 		0 14px 34px -16px rgba(24, 20, 48, 0.3);
@@ -45,24 +51,25 @@
 	--ambient-base:
 		radial-gradient(
 			1100px 780px at 10% -12%,
-			color-mix(in srgb, #9be7b6 58%, transparent),
+			color-mix(in srgb, #5fe394 82%, transparent),
 			transparent 62%
 		),
 		radial-gradient(
 			980px 680px at 102% 0%,
-			color-mix(in srgb, #b9c3ff 52%, transparent),
+			color-mix(in srgb, #93a4ff 80%, transparent),
 			transparent 58%
 		),
 		radial-gradient(
 			900px 900px at 48% 112%,
-			color-mix(in srgb, #ffd7ae 42%, transparent),
+			color-mix(in srgb, #ffb978 72%, transparent),
 			transparent 62%
 		),
 		linear-gradient(165deg, #f8f7fc 0%, #f2f1f8 46%, #f7f4ee 100%);
-	--ambient-scrim: color-mix(in srgb, var(--background) 52%, transparent);
+	--ambient-scrim: color-mix(in srgb, var(--background) 58%, transparent);
+	--ambient-tone: contrast(0.5) brightness(1.4) saturate(3);
 	--ambient-scrim-strong: color-mix(
 		in srgb,
-		var(--background) 70%,
+		var(--background) 62%,
 		transparent
 	);
 
@@ -75,28 +82,34 @@
 }
 
 .dark {
-	--background: oklch(0.155 0.014 282);
+	--background: #0a0a0b;
 	--foreground: oklch(0.965 0.004 280);
 	--muted: oklch(0.235 0.014 282);
-	--muted-foreground: oklch(0.735 0.014 282);
+	--muted-foreground: oklch(0.86 0.012 282);
 	--border: color-mix(in srgb, white 14%, transparent);
 	--destructive: #ff6961;
 
-	--glass-fill: color-mix(in srgb, oklch(0.31 0.02 282) 58%, transparent);
-	--glass-fill-strong: color-mix(in srgb, oklch(0.26 0.02 282) 86%, transparent);
-	--glass-fill-soft: color-mix(in srgb, oklch(0.32 0.02 282) 34%, transparent);
-	--glass-stroke: color-mix(in srgb, white 16%, transparent);
-	--glass-highlight: color-mix(in srgb, white 22%, transparent);
-	--glass-shade: color-mix(in srgb, black 30%, transparent);
-	--glass-shadow:
-		0 26px 80px -24px rgba(0, 0, 0, 0.78),
-		0 12px 30px -18px rgba(0, 0, 0, 0.6);
+	--glass-fill: color-mix(in srgb, white 7.5%, transparent);
+	--glass-fill-chrome: color-mix(in srgb, white 2%, transparent);
+	--glass-chrome-tone: contrast(0.65) brightness(0.48) saturate(2.2);
+	--chrome-label: color-mix(in oklab, var(--foreground) 75%, var(--muted-foreground));
+	--glass-fill-strong: color-mix(in srgb, #2a2a2d 72%, transparent);
+	--glass-fill-soft: color-mix(in srgb, white 7.5%, transparent);
+	--glass-stroke: transparent;
+	--glass-highlight: transparent;
+	--control-fill: color-mix(in srgb, white 11%, transparent);
+	--glass-rim: color-mix(in srgb, white 62%, transparent);
+	--glass-edge:
+		inset 1.5px 1.5px 1px -1.5px var(--glass-rim),
+		inset -1.5px -1.5px 1px -1.5px var(--glass-rim),
+		inset 0 0 10px color-mix(in srgb, white 9%, transparent);
+	--glass-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.5);
 	--glass-shadow-lift:
 		0 38px 96px -22px rgba(0, 0, 0, 0.9),
 		0 16px 40px -18px rgba(0, 0, 0, 0.72);
 
-	--surface-opaque: #161821;
-	--surface-opaque-strong: #1d2029;
+	--surface-opaque: #1b1b1d;
+	--surface-opaque-strong: #242427;
 	--row-hover: color-mix(in srgb, white 7%, transparent);
 	--button-hover: color-mix(in srgb, white 8%, transparent);
 	--menu-hover: color-mix(in srgb, white 10%, transparent);
@@ -105,29 +118,6 @@
 	--brand-mark-fill: color-mix(in srgb, white 10%, transparent);
 	--focus-ring: color-mix(in srgb, var(--accent) 80%, white);
 
-	--ambient-base:
-		radial-gradient(
-			1000px 760px at 8% -10%,
-			color-mix(in srgb, #1ed760 26%, transparent),
-			transparent 60%
-		),
-		radial-gradient(
-			980px 700px at 104% 2%,
-			color-mix(in srgb, #6f5bff 34%, transparent),
-			transparent 58%
-		),
-		radial-gradient(
-			900px 860px at 50% 112%,
-			color-mix(in srgb, #ff9d5c 20%, transparent),
-			transparent 60%
-		),
-		linear-gradient(168deg, #090a10 0%, #0c0d15 48%, #0a0b11 100%);
-	--ambient-scrim: color-mix(in srgb, var(--background) 66%, transparent);
-	--ambient-scrim-strong: color-mix(
-		in srgb,
-		var(--background) 82%,
-		transparent
-	);
 }
 
 @theme inline {
@@ -144,7 +134,6 @@
 	--color-destructive-foreground: var(--destructive-foreground);
 	--color-ring: var(--ring);
 	--color-glass: var(--glass-fill);
-	--color-glass-stroke: var(--glass-stroke);
 }
 
 @theme {
@@ -226,37 +215,34 @@
 
 @layer components {
 	/* ---------- Glass recipes ---------- */
+	/* Content surfaces: quiet, borderless fills. Only floating controls are glass. */
 	.glass {
 		position: relative;
+		border: 1px solid transparent;
 		background-color: var(--glass-fill);
-		border: 1px solid var(--glass-stroke);
-		box-shadow:
-			inset 0 1px 0 var(--glass-highlight),
-			inset 0 -1px 0 var(--glass-shade),
-			var(--glass-shadow);
-		-webkit-backdrop-filter: blur(24px) saturate(180%);
-		backdrop-filter: blur(24px) saturate(180%);
-	}
-
-	.glass-chrome {
-		background-color: var(--glass-fill-strong);
-		border-color: color-mix(in srgb, var(--glass-stroke) 88%, white 12%);
-		box-shadow:
-			inset 0 1px 0 var(--glass-highlight),
-			inset 0 -1px 0 var(--glass-shade),
-			0 28px 80px -30px rgba(20, 18, 40, 0.48),
-			0 12px 30px -20px rgba(20, 18, 40, 0.34);
-		-webkit-backdrop-filter: blur(32px) saturate(190%);
-		backdrop-filter: blur(32px) saturate(190%);
+		-webkit-backdrop-filter: blur(24px) saturate(150%);
+		backdrop-filter: blur(24px) saturate(150%);
 	}
 
 	.glass-subtle {
 		background-color: var(--glass-fill-soft);
-		box-shadow:
-			inset 0 1px 0 color-mix(in srgb, var(--glass-highlight) 60%, transparent),
-			inset 0 -1px 0 var(--glass-shade);
-		-webkit-backdrop-filter: blur(14px) saturate(150%);
-		backdrop-filter: blur(14px) saturate(150%);
+	}
+
+	/* Dark mode is a flat background, so there is nothing to blur. */
+	.dark .glass:not(.glass-chrome) {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	/* Liquid glass: nearly clear, bending content at the edge, lit at two corners. */
+	.glass-chrome,
+	.tab-bar,
+	.now-playing {
+		border: 0;
+		background-color: var(--glass-fill-chrome);
+		box-shadow: var(--glass-edge), var(--glass-shadow);
+		-webkit-backdrop-filter: blur(8px) var(--glass-chrome-tone);
+		backdrop-filter: blur(2.5px) var(--glass-lens,) var(--glass-chrome-tone);
 	}
 
 	.glass-interactive {
@@ -276,58 +262,7 @@
 		outline-offset: 3px;
 		box-shadow:
 			0 0 0 6px color-mix(in srgb, var(--background) 62%, transparent),
-			inset 0 1px 0 var(--glass-highlight),
 			var(--glass-shadow);
-	}
-
-	.glass-specular {
-		isolation: isolate;
-	}
-
-	.glass-specular::before,
-	.glass-specular::after {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		border-radius: inherit;
-		pointer-events: none;
-		content: "";
-	}
-
-	.glass-specular::before {
-		background: radial-gradient(
-			260px 190px at var(--spec-x, 24%) var(--spec-y, 16%),
-			color-mix(in srgb, white 34%, transparent),
-			transparent 64%
-		);
-		opacity: 0.85;
-	}
-
-	.glass-specular::after {
-		background: linear-gradient(
-			116deg,
-			transparent 26%,
-			color-mix(in srgb, white 14%, transparent) 42%,
-			transparent 58%
-		);
-		opacity: 0.55;
-	}
-
-	.dark .glass-specular::before {
-		background: radial-gradient(
-			260px 190px at var(--spec-x, 24%) var(--spec-y, 16%),
-			color-mix(in srgb, white 18%, transparent),
-			transparent 66%
-		);
-	}
-
-	.dark .glass-specular::after {
-		background: linear-gradient(
-			116deg,
-			transparent 28%,
-			color-mix(in srgb, white 8%, transparent) 43%,
-			transparent 60%
-		);
 	}
 
 	.skip-link {
@@ -456,24 +391,16 @@
 	}
 
 	.ui-btn--secondary {
-		background-color: var(--glass-fill);
-		border-color: var(--glass-stroke);
-		box-shadow:
-			inset 0 1px 0 var(--glass-highlight),
-			inset 0 -1px 0 var(--glass-shade),
-			0 10px 24px -16px rgba(20, 18, 40, 0.4);
+		background-color: var(--control-fill);
 		color: var(--foreground);
-		-webkit-backdrop-filter: blur(18px) saturate(160%);
-		backdrop-filter: blur(18px) saturate(160%);
 	}
 
 	.ui-btn--secondary:hover {
 		background-color: color-mix(
 			in srgb,
-			var(--glass-fill) 70%,
-			var(--glass-fill-strong)
+			var(--control-fill) 86%,
+			var(--foreground)
 		);
-		border-color: color-mix(in srgb, var(--glass-stroke) 82%, white 18%);
 	}
 
 	.ui-btn--ghost {
@@ -488,7 +415,6 @@
 
 	.ui-btn--destructive {
 		background-color: color-mix(in srgb, var(--destructive) 14%, transparent);
-		border-color: color-mix(in srgb, var(--destructive) 34%, transparent);
 		color: var(--destructive);
 	}
 
@@ -531,10 +457,7 @@
 		padding: 3px;
 		border: 1px solid var(--glass-stroke);
 		border-radius: 999px;
-		background-color: var(--glass-fill-soft);
-		box-shadow: inset 0 1px 0 var(--glass-highlight);
-		-webkit-backdrop-filter: blur(18px) saturate(160%);
-		backdrop-filter: blur(18px) saturate(160%);
+		background-color: var(--control-fill);
 	}
 
 	.ui-segmented__indicator {
@@ -551,9 +474,8 @@
 				color-mix(in srgb, white 58%, transparent),
 				color-mix(in srgb, white 30%, transparent)
 			);
-		border: 1px solid color-mix(in srgb, var(--glass-stroke) 86%, white 14%);
 		box-shadow:
-			inset 0 1px 0 var(--glass-highlight),
+			var(--glass-edge),
 			0 6px 16px -8px rgba(20, 18, 40, 0.38);
 		transition:
 			top 260ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -623,8 +545,7 @@
 		border-radius: 1.35rem;
 		background-color: var(--glass-fill-strong);
 		box-shadow:
-			inset 0 1px 0 var(--glass-highlight),
-			inset 0 -1px 0 var(--glass-shade),
+			var(--glass-edge),
 			0 30px 84px -26px rgba(15, 14, 34, 0.6),
 			0 12px 30px -14px rgba(15, 14, 34, 0.4);
 		color: var(--foreground);
@@ -667,7 +588,7 @@
 		padding: 0.28rem 0.55rem;
 		border: 1px solid var(--glass-stroke);
 		border-radius: 999px;
-		background-color: var(--glass-fill-soft);
+		background-color: var(--control-fill);
 		color: var(--muted-foreground);
 		font-size: 0.66rem;
 	}
@@ -689,6 +610,7 @@
 		font-size: 0.875rem;
 		font-weight: 500;
 		line-height: 1.2;
+		text-decoration: none;
 		outline: none;
 		cursor: default;
 		user-select: none;
@@ -883,6 +805,10 @@
 	}
 
 	/* ---------- Ambient backdrop ---------- */
+	.dark .ambient-backdrop {
+		display: none;
+	}
+
 	.ambient-backdrop__base {
 		position: absolute;
 		inset: 0;
@@ -894,11 +820,20 @@
 		inset: -18%;
 		background-position: center;
 		background-size: cover;
-		filter: blur(80px) saturate(1.8);
+		filter: blur(64px) var(--ambient-tone);
 		transform: scale(1.4);
 		transform-origin: center;
-		opacity: 0.42;
+		opacity: 0.8;
 		animation: ambient-fade 1.1s ease both;
+	}
+
+	/* Give each extra artwork its own corner so their colors stay distinct. */
+	.ambient-backdrop__layer:nth-child(3) {
+		inset: -10% -10% 35% 55%;
+	}
+
+	.ambient-backdrop__layer:nth-child(4) {
+		inset: 50% 45% -10% -10%;
 	}
 
 	.ambient-backdrop[data-drift="false"] .ambient-backdrop__layer {
@@ -908,14 +843,11 @@
 	.ambient-backdrop__scrim {
 		position: absolute;
 		inset: 0;
-		background:
-			linear-gradient(
-				180deg,
-				transparent 0%,
-				var(--ambient-scrim) 46%,
-				var(--ambient-scrim-strong) 100%
-			),
-			var(--ambient-scrim);
+		background: linear-gradient(
+			180deg,
+			var(--ambient-scrim),
+			var(--ambient-scrim-strong)
+		);
 	}
 
 	/* ---------- App chrome ---------- */
@@ -927,7 +859,7 @@
 		padding: 0 0.85rem;
 		border: 1px solid transparent;
 		border-radius: 999px;
-		color: var(--muted-foreground);
+		color: var(--chrome-label);
 		font-size: 0.84rem;
 		font-weight: 600;
 		text-decoration: none;
@@ -945,23 +877,12 @@
 
 	.app-nav-link.is-active {
 		border-color: var(--glass-stroke);
-		background:
-			linear-gradient(
-				180deg,
-				color-mix(in srgb, white 48%, transparent),
-				color-mix(in srgb, white 20%, transparent)
-			);
-		box-shadow: inset 0 1px 0 var(--glass-highlight);
+		background: color-mix(in srgb, white 60%, transparent);
 		color: var(--foreground);
 	}
 
 	.dark .app-nav-link.is-active {
-		background:
-			linear-gradient(
-				180deg,
-				color-mix(in srgb, white 14%, transparent),
-				color-mix(in srgb, white 6%, transparent)
-			);
+		background: color-mix(in srgb, white 16%, transparent);
 	}
 
 	.tab-bar {
@@ -971,15 +892,7 @@
 		z-index: 45;
 		width: min(calc(100% - 22px), 480px);
 		transform: translateX(-50%);
-		border: 1px solid var(--glass-stroke);
-		border-radius: 1.65rem;
-		background-color: var(--glass-fill-strong);
-		box-shadow:
-			inset 0 1px 0 var(--glass-highlight),
-			inset 0 -1px 0 var(--glass-shade),
-			0 24px 60px -20px rgba(10, 10, 26, 0.6);
-		-webkit-backdrop-filter: blur(32px) saturate(190%);
-		backdrop-filter: blur(32px) saturate(190%);
+		border-radius: 2rem;
 	}
 
 	.tab-bar__list {
@@ -997,8 +910,8 @@
 		justify-content: center;
 		gap: 0.15rem;
 		padding: 0.28rem 0.1rem 0.24rem;
-		border-radius: 1.15rem;
-		color: var(--muted-foreground);
+		border-radius: 1.6rem;
+		color: var(--chrome-label);
 		font-size: 0.65rem;
 		font-weight: 600;
 		line-height: 1;
@@ -1392,7 +1305,7 @@
 		padding: 0.32rem 0.6rem;
 		border: 1px solid var(--glass-stroke);
 		border-radius: 999px;
-		background-color: var(--glass-fill-soft);
+		background-color: var(--control-fill);
 		color: var(--foreground);
 		font-size: 0.72rem;
 		font-weight: 600;
@@ -1410,14 +1323,7 @@
 		align-items: center;
 		gap: 0.7rem;
 		padding: 0.6rem 0.7rem;
-		border: 1px solid var(--glass-stroke);
-		border-radius: 1.35rem;
-		background-color: var(--glass-fill-strong);
-		box-shadow:
-			inset 0 1px 0 var(--glass-highlight),
-			0 22px 56px -22px rgba(10, 10, 26, 0.6);
-		-webkit-backdrop-filter: blur(28px) saturate(180%);
-		backdrop-filter: blur(28px) saturate(180%);
+		border-radius: 1.6rem;
 	}
 
 	.now-playing__art {
@@ -1697,7 +1603,7 @@
 		.ui-tooltip,
 		.tab-bar,
 		.now-playing {
-			border-color: color-mix(in srgb, var(--foreground) 32%, transparent);
+			border: 1px solid color-mix(in srgb, var(--foreground) 32%, transparent);
 		}
 
 		.ambient-backdrop__scrim {
@@ -1742,8 +1648,6 @@
 		.glass-interactive:hover {
 			transform: translateY(-2px);
 			box-shadow:
-				inset 0 1px 0 var(--glass-highlight),
-				inset 0 -1px 0 var(--glass-shade),
 				var(--glass-shadow-lift);
 		}
 	}
