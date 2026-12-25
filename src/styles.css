@@ -1720,8 +1720,20 @@
 		}
 
 		.glass-interactive:hover,
+		.glass-interactive:active,
 		.artist-card__link:hover,
-		.playlist-card__link:hover {
+		.playlist-card__link:hover,
+		.ui-btn:active,
+		.ui-menu-trigger:active,
+		.profile-menu-trigger:active,
+		.tab-bar__link:active .tab-bar__icon {
+			transform: none;
+		}
+
+		.ui-menu-content[data-starting-style],
+		.ui-menu-content[data-ending-style],
+		.ui-tooltip[data-starting-style],
+		.ui-tooltip[data-ending-style] {
 			transform: none;
 		}
 	}
