@@ -22,12 +22,23 @@ function getMediaQueryList(): MediaQueryList | null {
 	return window.matchMedia(MEDIA_QUERY);
 }
 
-function resolve(modeToResolve: ThemeMode): ResolvedTheme {
-	if (modeToResolve !== 'auto') {
-		return modeToResolve;
+/**
+ * Pure resolution used by the store and by tests. On the server there is no
+ * `matchMedia`, so the caller passes `false` and hydration starts from light.
+ */
+export function resolveTheme(
+	modeToResolve: ThemeMode,
+	prefersDark: boolean
+): ResolvedTheme {
+	if (modeToResolve === 'auto') {
+		return prefersDark ? 'dark' : 'light';
 	}
 
-	return getMediaQueryList()?.matches ? 'dark' : 'light';
+	return modeToResolve;
+}
+
+function resolve(modeToResolve: ThemeMode): ResolvedTheme {
+	return resolveTheme(modeToResolve, getMediaQueryList()?.matches ?? false);
 }
 
 function apply(modeToApply: ThemeMode) {
