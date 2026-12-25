@@ -4,7 +4,8 @@ import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
 import {
 	createRootRouteWithContext,
 	HeadContent,
-	Scripts
+	Scripts,
+	useRouteContext
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import appCss from '../styles.css?url';
@@ -99,6 +100,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const { queryClient } = useRouteContext({ from: '__root__' });
+
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
@@ -120,7 +123,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 							},
 							{
 								name: 'TanStack Query',
-								render: <ReactQueryDevtoolsPanel />
+								render: <ReactQueryDevtoolsPanel client={queryClient} />
 							}
 						]}
 					/>
