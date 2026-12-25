@@ -1,16 +1,7 @@
-import {
-	createFileRoute,
-	Link,
-	Outlet,
-	redirect
-} from '@tanstack/react-router';
-import { AvatarDropdown } from '#/components/avatar-dropdown';
-import {
-	NavigationMenu,
-	NavigationMenuItem,
-	NavigationMenuList,
-	navigationMenuTriggerStyle
-} from '#/components/ui/navigation-menu';
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+import { AppHeader } from '#/components/app-header';
+import { NowPlaying } from '#/components/now-playing';
+import { TabBar } from '#/components/tab-bar';
 import { getSession } from '#/lib/auth/auth.functions';
 
 export const Route = createFileRoute('/_protected')({
@@ -33,21 +24,16 @@ function ProtectedLayout() {
 	const { user } = Route.useRouteContext();
 
 	return (
-		<div>
-			<header className="flex justify-between px-2.5 py-5">
-				<NavigationMenu>
-					<NavigationMenuList>
-						<NavigationMenuItem
-							className={navigationMenuTriggerStyle()}
-							render={<Link to="/dashboard">Dashboard</Link>}
-						/>
-					</NavigationMenuList>
-				</NavigationMenu>
-				<AvatarDropdown user={user} />
-			</header>
-			<main>
+		<div className="relative min-h-svh">
+			<a className="skip-link" href="#main">
+				Skip to content
+			</a>
+			<AppHeader user={user} />
+			<main className="app-main" id="main">
 				<Outlet />
 			</main>
+			<NowPlaying />
+			<TabBar />
 		</div>
 	);
 }

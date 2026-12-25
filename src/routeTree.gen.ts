@@ -9,54 +9,169 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProtectedDashboardRouteImport } from './routes/_protected.dashboard'
+import { Route as ProtectedRouteImport } from './routes/_protected'
+import { Route as ProtectedDashboardIndexRouteImport } from './routes/_protected.dashboard.index'
+import { Route as ProtectedDashboardProfileRouteImport } from './routes/_protected.dashboard.profile'
+import { Route as ProtectedDashboardRecentRouteImport } from './routes/_protected.dashboard.recent'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ProtectedDashboardArtistsIndexRouteImport } from './routes/_protected.dashboard.artists.index'
+import { Route as ProtectedDashboardArtistsArtistIdRouteImport } from './routes/_protected.dashboard.artists.$artistId'
+import { Route as ProtectedDashboardPlaylistsIndexRouteImport } from './routes/_protected.dashboard.playlists.index'
+import { Route as ProtectedDashboardPlaylistsPlaylistIdRouteImport } from './routes/_protected.dashboard.playlists.$playlistId'
+import { Route as ProtectedDashboardTracksIndexRouteImport } from './routes/_protected.dashboard.tracks.index'
+import { Route as ProtectedDashboardTracksTrackIdRouteImport } from './routes/_protected.dashboard.tracks.$trackId'
 
-const ProtectedRoute = ProtectedRouteImport.update({
-  id: '/_protected',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProtectedDashboardRoute = ProtectedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const ProtectedRoute = ProtectedRouteImport.update({
+  id: '/_protected',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProtectedDashboardIndexRoute = ProtectedDashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ProtectedDashboardProfileRoute =
+  ProtectedDashboardProfileRouteImport.update({
+    id: '/dashboard/profile',
+    path: '/dashboard/profile',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const ProtectedDashboardRecentRoute =
+  ProtectedDashboardRecentRouteImport.update({
+    id: '/dashboard/recent',
+    path: '/dashboard/recent',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProtectedDashboardArtistsIndexRoute =
+  ProtectedDashboardArtistsIndexRouteImport.update({
+    id: '/dashboard/artists/',
+    path: '/dashboard/artists/',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const ProtectedDashboardArtistsArtistIdRoute =
+  ProtectedDashboardArtistsArtistIdRouteImport.update({
+    id: '/dashboard/artists/$artistId',
+    path: '/dashboard/artists/$artistId',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const ProtectedDashboardPlaylistsIndexRoute =
+  ProtectedDashboardPlaylistsIndexRouteImport.update({
+    id: '/dashboard/playlists/',
+    path: '/dashboard/playlists/',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const ProtectedDashboardPlaylistsPlaylistIdRoute =
+  ProtectedDashboardPlaylistsPlaylistIdRouteImport.update({
+    id: '/dashboard/playlists/$playlistId',
+    path: '/dashboard/playlists/$playlistId',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const ProtectedDashboardTracksIndexRoute =
+  ProtectedDashboardTracksIndexRouteImport.update({
+    id: '/dashboard/tracks/',
+    path: '/dashboard/tracks/',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const ProtectedDashboardTracksTrackIdRoute =
+  ProtectedDashboardTracksTrackIdRouteImport.update({
+    id: '/dashboard/tracks/$trackId',
+    path: '/dashboard/tracks/$trackId',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/dashboard': typeof ProtectedDashboardRoute
+  '/dashboard/profile': typeof ProtectedDashboardProfileRoute
+  '/dashboard/recent': typeof ProtectedDashboardRecentRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/dashboard/': typeof ProtectedDashboardIndexRoute
+  '/dashboard/artists/$artistId': typeof ProtectedDashboardArtistsArtistIdRoute
+  '/dashboard/playlists/$playlistId': typeof ProtectedDashboardPlaylistsPlaylistIdRoute
+  '/dashboard/tracks/$trackId': typeof ProtectedDashboardTracksTrackIdRoute
+  '/dashboard/artists/': typeof ProtectedDashboardArtistsIndexRoute
+  '/dashboard/playlists/': typeof ProtectedDashboardPlaylistsIndexRoute
+  '/dashboard/tracks/': typeof ProtectedDashboardTracksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/dashboard': typeof ProtectedDashboardRoute
+  '/dashboard/profile': typeof ProtectedDashboardProfileRoute
+  '/dashboard/recent': typeof ProtectedDashboardRecentRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/dashboard': typeof ProtectedDashboardIndexRoute
+  '/dashboard/artists/$artistId': typeof ProtectedDashboardArtistsArtistIdRoute
+  '/dashboard/playlists/$playlistId': typeof ProtectedDashboardPlaylistsPlaylistIdRoute
+  '/dashboard/tracks/$trackId': typeof ProtectedDashboardTracksTrackIdRoute
+  '/dashboard/artists': typeof ProtectedDashboardArtistsIndexRoute
+  '/dashboard/playlists': typeof ProtectedDashboardPlaylistsIndexRoute
+  '/dashboard/tracks': typeof ProtectedDashboardTracksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_protected': typeof ProtectedRouteWithChildren
-  '/_protected/dashboard': typeof ProtectedDashboardRoute
+  '/_protected/dashboard/profile': typeof ProtectedDashboardProfileRoute
+  '/_protected/dashboard/recent': typeof ProtectedDashboardRecentRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_protected/dashboard/': typeof ProtectedDashboardIndexRoute
+  '/_protected/dashboard/artists/$artistId': typeof ProtectedDashboardArtistsArtistIdRoute
+  '/_protected/dashboard/playlists/$playlistId': typeof ProtectedDashboardPlaylistsPlaylistIdRoute
+  '/_protected/dashboard/tracks/$trackId': typeof ProtectedDashboardTracksTrackIdRoute
+  '/_protected/dashboard/artists/': typeof ProtectedDashboardArtistsIndexRoute
+  '/_protected/dashboard/playlists/': typeof ProtectedDashboardPlaylistsIndexRoute
+  '/_protected/dashboard/tracks/': typeof ProtectedDashboardTracksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/dashboard/profile'
+    | '/dashboard/recent'
+    | '/api/auth/$'
+    | '/dashboard/'
+    | '/dashboard/artists/$artistId'
+    | '/dashboard/playlists/$playlistId'
+    | '/dashboard/tracks/$trackId'
+    | '/dashboard/artists/'
+    | '/dashboard/playlists/'
+    | '/dashboard/tracks/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/api/auth/$'
-  id: '__root__' | '/' | '/_protected' | '/_protected/dashboard' | '/api/auth/$'
+  to:
+    | '/'
+    | '/dashboard/profile'
+    | '/dashboard/recent'
+    | '/api/auth/$'
+    | '/dashboard'
+    | '/dashboard/artists/$artistId'
+    | '/dashboard/playlists/$playlistId'
+    | '/dashboard/tracks/$trackId'
+    | '/dashboard/artists'
+    | '/dashboard/playlists'
+    | '/dashboard/tracks'
+  id:
+    | '__root__'
+    | '/'
+    | '/_protected'
+    | '/_protected/dashboard/profile'
+    | '/_protected/dashboard/recent'
+    | '/api/auth/$'
+    | '/_protected/dashboard/'
+    | '/_protected/dashboard/artists/$artistId'
+    | '/_protected/dashboard/playlists/$playlistId'
+    | '/_protected/dashboard/tracks/$trackId'
+    | '/_protected/dashboard/artists/'
+    | '/_protected/dashboard/playlists/'
+    | '/_protected/dashboard/tracks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,13 +182,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_protected': {
-      id: '/_protected'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof ProtectedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -81,11 +189,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_protected/dashboard': {
-      id: '/_protected/dashboard'
+    '/_protected': {
+      id: '/_protected'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_protected/dashboard/': {
+      id: '/_protected/dashboard/'
       path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof ProtectedDashboardRouteImport
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof ProtectedDashboardIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/dashboard/profile': {
+      id: '/_protected/dashboard/profile'
+      path: '/dashboard/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof ProtectedDashboardProfileRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/dashboard/recent': {
+      id: '/_protected/dashboard/recent'
+      path: '/dashboard/recent'
+      fullPath: '/dashboard/recent'
+      preLoaderRoute: typeof ProtectedDashboardRecentRouteImport
       parentRoute: typeof ProtectedRoute
     }
     '/api/auth/$': {
@@ -95,15 +224,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_protected/dashboard/artists/': {
+      id: '/_protected/dashboard/artists/'
+      path: '/dashboard/artists'
+      fullPath: '/dashboard/artists/'
+      preLoaderRoute: typeof ProtectedDashboardArtistsIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/dashboard/artists/$artistId': {
+      id: '/_protected/dashboard/artists/$artistId'
+      path: '/dashboard/artists/$artistId'
+      fullPath: '/dashboard/artists/$artistId'
+      preLoaderRoute: typeof ProtectedDashboardArtistsArtistIdRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/dashboard/playlists/': {
+      id: '/_protected/dashboard/playlists/'
+      path: '/dashboard/playlists'
+      fullPath: '/dashboard/playlists/'
+      preLoaderRoute: typeof ProtectedDashboardPlaylistsIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/dashboard/playlists/$playlistId': {
+      id: '/_protected/dashboard/playlists/$playlistId'
+      path: '/dashboard/playlists/$playlistId'
+      fullPath: '/dashboard/playlists/$playlistId'
+      preLoaderRoute: typeof ProtectedDashboardPlaylistsPlaylistIdRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/dashboard/tracks/': {
+      id: '/_protected/dashboard/tracks/'
+      path: '/dashboard/tracks'
+      fullPath: '/dashboard/tracks/'
+      preLoaderRoute: typeof ProtectedDashboardTracksIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/dashboard/tracks/$trackId': {
+      id: '/_protected/dashboard/tracks/$trackId'
+      path: '/dashboard/tracks/$trackId'
+      fullPath: '/dashboard/tracks/$trackId'
+      preLoaderRoute: typeof ProtectedDashboardTracksTrackIdRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
   }
 }
 
 interface ProtectedRouteChildren {
-  ProtectedDashboardRoute: typeof ProtectedDashboardRoute
+  ProtectedDashboardProfileRoute: typeof ProtectedDashboardProfileRoute
+  ProtectedDashboardRecentRoute: typeof ProtectedDashboardRecentRoute
+  ProtectedDashboardIndexRoute: typeof ProtectedDashboardIndexRoute
+  ProtectedDashboardArtistsArtistIdRoute: typeof ProtectedDashboardArtistsArtistIdRoute
+  ProtectedDashboardPlaylistsPlaylistIdRoute: typeof ProtectedDashboardPlaylistsPlaylistIdRoute
+  ProtectedDashboardTracksTrackIdRoute: typeof ProtectedDashboardTracksTrackIdRoute
+  ProtectedDashboardArtistsIndexRoute: typeof ProtectedDashboardArtistsIndexRoute
+  ProtectedDashboardPlaylistsIndexRoute: typeof ProtectedDashboardPlaylistsIndexRoute
+  ProtectedDashboardTracksIndexRoute: typeof ProtectedDashboardTracksIndexRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
-  ProtectedDashboardRoute: ProtectedDashboardRoute,
+  ProtectedDashboardProfileRoute: ProtectedDashboardProfileRoute,
+  ProtectedDashboardRecentRoute: ProtectedDashboardRecentRoute,
+  ProtectedDashboardIndexRoute: ProtectedDashboardIndexRoute,
+  ProtectedDashboardArtistsArtistIdRoute:
+    ProtectedDashboardArtistsArtistIdRoute,
+  ProtectedDashboardPlaylistsPlaylistIdRoute:
+    ProtectedDashboardPlaylistsPlaylistIdRoute,
+  ProtectedDashboardTracksTrackIdRoute: ProtectedDashboardTracksTrackIdRoute,
+  ProtectedDashboardArtistsIndexRoute: ProtectedDashboardArtistsIndexRoute,
+  ProtectedDashboardPlaylistsIndexRoute: ProtectedDashboardPlaylistsIndexRoute,
+  ProtectedDashboardTracksIndexRoute: ProtectedDashboardTracksIndexRoute,
 }
 
 const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
