@@ -1,265 +1,157 @@
-Welcome to your new TanStack Start app! 
+# trackdash
 
-# Getting Started
+trackdash is a Spotify analytics dashboard with an iOS 26 Liquid Glass interface. It shows the artists, tracks, and playlists you actually return to, wrapped in translucent surfaces that pick up color from real album artwork.
 
-To run this application:
+It is built on the current TanStack Start stack and replaces the old Next.js dashboard. Every interactive component comes from [ui-sdk](https://ui-sdk.dev); the glass look is hand-built CSS over those behaviors.
 
-```bash
-npm install
-npm run dev
-```
+## Features
 
-# Building For Production
+- **Overview** — glass hero with your profile, follower/following/playlist counts, top genre, and a ten-row preview of top artists and tracks.
+- **Top artists** — 2/3/4/5/6-column circular grid with rank badges, follower counts, and external Spotify links. Switch between all time, 6 months, and 4 weeks.
+- **Artist detail** — large portrait, genres, follower/popularity stats, Spotify link, and top tracks.
+- **Top tracks** — a 50-row glass list with rank, cover, artist/album, duration, and track detail links.
+- **Track detail** — cover hero, linked artists, popularity/duration/tempo/loudness/key/time-signature tiles, and a hand-built SVG radar of Spotify audio features.
+- **Playlists** — covers and owner metadata with infinite “Load more” pagination.
+- **Playlist detail** — sanitized description, track count, followers, owner, and a paginated 50-per-page track list.
+- **Recently played** — your last 50 plays, grouped by day in your local timezone after hydration.
+- **Profile & settings** — account summary, top genres, appearance controls, and sign-out.
+- **Now playing** — a glass pill with interpolated playback progress, album art, and track links.
+- **Liquid Glass shell** — floating glass header on desktop, floating glass tab bar on mobile, ambient artwork backdrop, specular highlights, and springy press feedback.
+- **Theme** — Light / Auto / Dark, persisted under the existing `theme` key. Auto is the default.
+- **Accessibility fallbacks** — reduced transparency, increased contrast, reduced motion, no-backdrop-filter, and safe-area support.
 
-To build this application for production:
+## Stack
 
-```bash
-npm run build
-```
+| Layer | Choice |
+| --- | --- |
+| Framework | React 19 + TanStack Start 1.170 |
+| Routing | TanStack Router 1.172 (file-based) |
+| Data | TanStack Query 5.108 + `react-router-ssr-query` |
+| Components | `@ui-sdk/react` + `@ui-sdk/core` |
+| Styling | Tailwind CSS 4.3 + hand-authored glass CSS |
+| Auth | Better Auth with the Spotify social provider |
+| Validation | Zod 4 |
+| HTTP | ky 2 |
+| Icons | lucide-react |
+| Tooling | Vite 8, Vitest 5, Biome 2.6, TypeScript 5.9 |
 
-## Testing
+TypeScript is pinned to 5.9 because `vite-tsconfig-paths`’ `tsconfck` dependency only declares `typescript@^5`. Everything else tracks the latest compatible release.
 
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
+## Setup
 
-```bash
-npm run test
-```
-
-## Styling
-
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Uninstall the packages: `npm install @tailwindcss/vite tailwindcss -D`
-
-## Linting & Formatting
-
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
-
+Requirements: Node 22+ and pnpm 10+.
 
 ```bash
-npm run lint
-npm run format
-npm run check
+pnpm install
 ```
 
+Create a `.env` file in the project root (never commit it):
 
-## Shadcn
+```dotenv
+BETTER_AUTH_URL=http://127.0.0.1:3000
+BETTER_AUTH_SECRET=<a long random secret>
+SPOTIFY_CLIENT_ID=<your Spotify app client id>
+SPOTIFY_CLIENT_SECRET=<your Spotify app client secret>
+```
 
-Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
+In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), add this exact redirect URI to your app:
+
+```text
+http://127.0.0.1:3000/api/auth/callback/spotify
+```
+
+Then start the app:
 
 ```bash
-pnpm dlx shadcn@latest add button
+pnpm dev
 ```
 
+Open <http://127.0.0.1:3000> and continue with Spotify.
 
-## T3Env
+### Environment variables
 
-- You can use T3Env to add type safety to your environment variables.
-- Add Environment variables to the `src/env.mjs` file.
-- Use the environment variables in your code.
+| Variable | Purpose |
+| --- | --- |
+| `BETTER_AUTH_URL` | Base URL Better Auth uses for callbacks |
+| `BETTER_AUTH_SECRET` | Signing secret for sessions and OAuth cookies |
+| `SPOTIFY_CLIENT_ID` | Spotify app client id |
+| `SPOTIFY_CLIENT_SECRET` | Spotify app client secret |
 
-### Usage
+The requested scopes are read-only: profile email, top listening, followed artists, recently played, private playlist reading, and currently playing.
 
-```ts
-import { env } from "#/env";
-
-console.log(env.VITE_APP_TITLE);
-```
-
-
-
-
-
-## Setting up Better Auth
-
-1. Generate and set the `BETTER_AUTH_SECRET` environment variable in your `.env.local`:
-
-   ```bash
-   npx -y @better-auth/cli secret
-   ```
-
-2. Visit the [Better Auth documentation](https://www.better-auth.com) to unlock the full potential of authentication in your app.
-
-### Adding a Database (Optional)
-
-Better Auth can work in stateless mode, but to persist user data, add a database:
-
-```typescript
-// src/lib/auth.ts
-import { betterAuth } from "better-auth";
-import { Pool } from "pg";
-
-export const auth = betterAuth({
-  database: new Pool({
-    connectionString: process.env.DATABASE_URL,
-  }),
-  // ... rest of config
-});
-```
-
-Then run migrations:
+## Scripts
 
 ```bash
-npx -y @better-auth/cli migrate
+pnpm dev          # Vite dev server on port 3000
+pnpm build        # production build (Vite 8 + Nitro)
+pnpm preview      # preview the production build
+pnpm typecheck    # tsc --noEmit
+pnpm test         # Vitest unit + SSR smoke tests
+pnpm check        # Biome lint + format
+pnpm format       # Biome formatter
+pnpm lint         # Biome linter
 ```
 
+## Architecture
 
-
-## Routing
-
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
+```text
+src/
+  components/          Visual system, shell, shared cards and rows
+    brand/             Hand-authored trackdash and Spotify marks
+    charts/            SVG audio-features radar
+    ui/                Styled ui-sdk wrappers (one per entry)
+  hooks/               useHydrated, useSpecularHighlight
+  lib/
+    auth/              Better Auth server/client and session fns
+    spotify/           Spotify client, server fns, query options
+    format.ts          Duration, number, date, image helpers
+    theme.ts           Theme store + useTheme
+  routes/              TanStack file routes
+  types/spotify.ts     Zod schemas and inferred API types
+  styles.css           Liquid Glass tokens, recipes, and fallbacks
 ```
 
-Then anywhere in your JSX you can use it like so:
+### Data flow
 
-```tsx
-<Link to="/about">About</Link>
-```
+- Spotify calls live only in `src/lib/spotify/spotify.server.ts` behind a ky client. An authorized middleware resolves the current Better Auth Spotify access token on every request.
+- `spotify.functions.ts` wraps the client in typed TanStack Start server functions with Zod validators.
+- `queries.ts` defines stable query keys and options. Route loaders call `context.queryClient.ensureQueryData(...)`, so SSR hydrates a warm cache and back navigation is instant.
+- Paginated pages use `useInfiniteQuery`. The first page is fetched in the loader and passed as `initialData`; “Load more” returns `fetchNextPage()` from a ui-sdk Button so the pending state is real.
+- Now playing is client-only (`enabled: hydrated`) and polls every 30 seconds while the tab is visible.
 
-This will create a link that will navigate to the `/about` route.
+### Server functions
 
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
+All Spotify pages call server functions, never the Spotify API from the browser. Errors stay readable: a `SpotifyApiError` carries the status and Spotify’s message, and an expired token produces a “Reconnect Spotify” glass state instead of a stack trace.
 
-### Using A Layout
+### Spotify API limitations
 
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
+Spotify stopped sharing audio features for apps created after **27 November 2024**. `getAudioFeatures` treats `403` and `404` as “unavailable” and returns `null`, so the track page still shows popularity, duration, and cover art while omitting tempo, loudness, key, time signature, and the radar chart. There is no workaround that does not require a legacy app.
 
-Here is an example layout that includes a header:
+Spotify’s `/me/player/currently-playing` endpoint returns `204 No Content` when nothing is playing; the now-playing pill simply hides.
 
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+## Liquid Glass design system
 
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
+Everything starts in `src/styles.css`:
 
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
+- **Tokens** for background, foreground, muted, border, accent (Spotify green), destructive (iOS red), glass fill/stroke/highlight/shadow, ambient colors, `--radius-glass`, and `--radius-pill`, mapped into Tailwind with `@theme inline`.
+- **Recipes**: `glass`, `glass-chrome`, `glass-subtle`, `glass-interactive`, and `glass-specular`. Specular highlights read `--spec-x` / `--spec-y` from a rAF-throttled pointer hook on fine pointers.
+- **Concentric radii**: 28px page panels, 32px heroes, 20px rows, 24px covers, full circles for artists, and pill controls.
+- **Fallbacks**: near-opaque fills without `backdrop-filter`, no blur under `prefers-reduced-transparency`, stronger borders under `prefers-contrast`, and no lift/scale/shimmer under `prefers-reduced-motion`.
+- **One grain layer** from an inline SVG turbulence texture at 3.5% opacity.
+- **Ambient backdrop** uses up to three blurred, saturated artwork layers over a brand gradient with a scrim, then crossfades when the images change.
 
-## Server Functions
+## ui-sdk rule
 
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
+Interactive behavior comes from ui-sdk, not hand-rolled ARIA. Components are imported from their individual entries (`@ui-sdk/react/button`, `@ui-sdk/react/menu`, and so on). The wrappers in `src/components/ui` only add `className` and the glass variants this app uses. There are no legacy headless-UI or `class-variance-authority` dependencies.
 
-```tsx
-import { createServerFn } from '@tanstack/react-start'
+Before adding a component, read `node_modules/@ui-sdk/react/docs/llms.txt`. To build something new, search `node_modules/@ui-sdk/react/docs/core.md` by heading and read `rendering.md` beside it.
 
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
+### SSR
 
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
+ui-sdk parts render server-safe markup. `src/components/ui/ui-ssr.test.tsx` renders Button, a Button-as-link, a Menu trigger, and a SegmentedControl with `renderToString`. Menu content itself is a portal and only exists on the client.
 
-## API Routes
+## Notes
 
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+- `src/routeTree.gen.ts` is generated by the router plugin. Do not edit it by hand.
+- There is no playback control; track state is display only.
+- No database is required. Better Auth runs statelessly with signed cookies.
