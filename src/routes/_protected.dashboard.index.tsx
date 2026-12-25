@@ -138,8 +138,7 @@ function OverviewPage() {
 					/>
 					<StatTile icon={Disc3} label="Top genre" value={topGenres} />
 				</div>
-
-				<div className="grid gap-4 lg:grid-cols-2">
+				<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 					<GlassPanel className="pb-2">
 						<SectionHeading title="Top artists">
 							<SectionLink
