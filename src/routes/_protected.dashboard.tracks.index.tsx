@@ -19,11 +19,15 @@ const tracksSearchSchema = z.object({
 
 export const Route = createFileRoute('/_protected/dashboard/tracks/')({
 	validateSearch: (search) => tracksSearchSchema.parse(search),
-	loaderDeps: ({ search }) => ({ time_range: search.time_range }),
 	pendingMs: 150,
 	pendingMinMs: 300,
-	loader: async ({ context, deps }) => {
-		await context.queryClient.ensureQueryData(topTracksQuery(deps.time_range));
+	// The range lives in the search string, but it must not be a loader dep: a
+	// dep change rebuilds the route match and skeletons the whole page, tabs
+	// included. The loader only warms the range of the entry URL (SSR); range
+	// switches are read below the tabs from the query cache.
+	loader: async ({ context, location }) => {
+		const { time_range } = tracksSearchSchema.parse(location.search);
+		await context.queryClient.ensureQueryData(topTracksQuery(time_range));
 	},
 	head: () => ({
 		meta: [{ title: 'Top tracks · trackdash' }]
@@ -36,7 +40,7 @@ export const Route = createFileRoute('/_protected/dashboard/tracks/')({
 function TracksPage() {
 	const { time_range } = Route.useSearch();
 	const navigate = useNavigate();
-	const { data } = useQuery(topTracksQuery(time_range));
+	const { data, isPending } = useQuery(topTracksQuery(time_range));
 
 	const tracks = data?.items ?? [];
 	const ambient = tracks
@@ -63,12 +67,16 @@ function TracksPage() {
 
 				<div className="flex items-center justify-between gap-3">
 					<TimeRangeControl onChange={handleRangeChange} value={time_range} />
-					<p className="hidden text-[0.8rem] text-[var(--muted-foreground)] sm:block">
-						{tracks.length} tracks
-					</p>
+					{!isPending && (
+						<p className="hidden text-[0.8rem] text-[var(--muted-foreground)] sm:block">
+							{tracks.length} tracks
+						</p>
+					)}
 				</div>
 
-				{tracks.length > 0 ? (
+				{isPending ? (
+					<ListPageSkeleton rows={20} withHeader={false} />
+				) : tracks.length > 0 ? (
 					<GlassPanel className="px-2 py-2">
 						{tracks.map((track, index) => (
 							<TrackRow

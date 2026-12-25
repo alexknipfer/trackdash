@@ -1,8 +1,4 @@
-import {
-	infiniteQueryOptions,
-	keepPreviousData,
-	queryOptions
-} from '@tanstack/react-query';
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 import {
 	getAccountSummary,
 	getArtistDetails,
@@ -50,16 +46,14 @@ export const topArtistsQuery = (range: SpotifyTimeRange) =>
 	queryOptions({
 		queryKey: queryKeys.topArtists(range),
 		queryFn: () => getTopArtistsByRange({ data: { range, limit: 50 } }),
-		staleTime: 60_000,
-		placeholderData: keepPreviousData
+		staleTime: 60_000
 	});
 
 export const topTracksQuery = (range: SpotifyTimeRange) =>
 	queryOptions({
 		queryKey: queryKeys.topTracks(range),
 		queryFn: () => getTopTracksByRange({ data: { range, limit: 50 } }),
-		staleTime: 60_000,
-		placeholderData: keepPreviousData
+		staleTime: 60_000
 	});
 
 export const artistQuery = (id: string) =>

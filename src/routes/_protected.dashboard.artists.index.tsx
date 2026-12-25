@@ -18,11 +18,15 @@ const artistsSearchSchema = z.object({
 
 export const Route = createFileRoute('/_protected/dashboard/artists/')({
 	validateSearch: (search) => artistsSearchSchema.parse(search),
-	loaderDeps: ({ search }) => ({ time_range: search.time_range }),
 	pendingMs: 150,
 	pendingMinMs: 300,
-	loader: async ({ context, deps }) => {
-		await context.queryClient.ensureQueryData(topArtistsQuery(deps.time_range));
+	// The range lives in the search string, but it must not be a loader dep: a
+	// dep change rebuilds the route match and skeletons the whole page, tabs
+	// included. The loader only warms the range of the entry URL (SSR); range
+	// switches are read below the tabs from the query cache.
+	loader: async ({ context, location }) => {
+		const { time_range } = artistsSearchSchema.parse(location.search);
+		await context.queryClient.ensureQueryData(topArtistsQuery(time_range));
 	},
 	head: () => ({
 		meta: [{ title: 'Top artists · trackdash' }]
@@ -35,7 +39,7 @@ export const Route = createFileRoute('/_protected/dashboard/artists/')({
 function ArtistsPage() {
 	const { time_range } = Route.useSearch();
 	const navigate = useNavigate();
-	const { data } = useQuery(topArtistsQuery(time_range));
+	const { data, isPending } = useQuery(topArtistsQuery(time_range));
 
 	const artists = data?.items ?? [];
 	const ambient = artists
@@ -62,12 +66,16 @@ function ArtistsPage() {
 
 				<div className="flex items-center justify-between gap-3">
 					<TimeRangeControl onChange={handleRangeChange} value={time_range} />
-					<p className="hidden text-[0.8rem] text-[var(--muted-foreground)] sm:block">
-						{artists.length} artists
-					</p>
+					{!isPending && (
+						<p className="hidden text-[0.8rem] text-[var(--muted-foreground)] sm:block">
+							{artists.length} artists
+						</p>
+					)}
 				</div>
 
-				{artists.length > 0 ? (
+				{isPending ? (
+					<GridPageSkeleton count={18} withHeader={false} />
+				) : artists.length > 0 ? (
 					<div className="track-grid">
 						{artists.map((artist, index) => (
 							<ArtistCard artist={artist} key={artist.id} rank={index + 1} />
