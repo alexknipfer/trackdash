@@ -5,253 +5,325 @@ export const spotifyTimeRangeSchema = z.enum([
 	'medium_term',
 	'short_term'
 ]);
-export const spotifyTimeRangeOptions = spotifyTimeRangeSchema.options;
+
 export type SpotifyTimeRange = z.infer<typeof spotifyTimeRangeSchema>;
+
+export const spotifyImageSchema = z.object({
+	url: z.string(),
+	height: z.number().nullable().optional(),
+	width: z.number().nullable().optional()
+});
+
+export type SpotifyImage = z.infer<typeof spotifyImageSchema>;
 
 export const externalUrlsSchema = z.object({
 	spotify: z.string()
 });
+
 export type ExternalUrls = z.infer<typeof externalUrlsSchema>;
 
 export const followersSchema = z.object({
-	href: z.null(),
+	href: z.string().nullable().optional(),
 	total: z.number()
 });
+
 export type Followers = z.infer<typeof followersSchema>;
 
-export const spotifyImageSchema = z.object({
-	height: z.number(),
-	url: z.string(),
-	width: z.number()
-});
-export type SpotifyImage = z.infer<typeof spotifyImageSchema>;
-
-export const typeSchema = z.enum(['artist']);
-export type Type = z.infer<typeof typeSchema>;
-
-export const externalIDSSchema = z.object({
-	isrc: z.string()
-});
-export type ExternalIDS = z.infer<typeof externalIDSSchema>;
-
-export const spotifyCursorSchema = z.object({
-	before: z.string(),
-	after: z.string()
-});
-export type SpotifyCursor = z.infer<typeof spotifyCursorSchema>;
-
-export const spotifyContextSchema = z.object({
-	external_urls: externalUrlsSchema,
-	href: z.string(),
-	type: z.string(),
-	uri: z.string()
-});
-export type SpotifyContext = z.infer<typeof spotifyContextSchema>;
-
-export const spotifyTokenResponseSchema = z.object({
-	access_token: z.string(),
-	token_type: z.string(),
-	expires_in: z.number(),
-	refresh_token: z.string(),
-	scope: z.string()
-});
-export type SpotifyTokenResponse = z.infer<typeof spotifyTokenResponseSchema>;
-
-export function createSpotifyPaginatedResponseSchema<
-	ItemType extends z.ZodTypeAny
->(itemSchema: ItemType) {
-	return z.object({
-		items: z.array(itemSchema),
-		total: z.number(),
-		limit: z.number(),
-		offset: z.number(),
-		previous: z.null(),
-		href: z.string(),
-		next: z.string().nullable()
-	});
-}
-export type SpotifyPaginatedResponse<ItemType> = {
-	items: ItemType[];
-	total: number;
-	limit: number;
-	offset: number;
-	previous: null;
-	href: string;
-	next: string | null;
-};
-
-export function createSpotifyCursorPaginatedResponseSchema<
-	ItemType extends z.ZodTypeAny
->(itemSchema: ItemType) {
-	return z.object({
-		items: z.array(itemSchema),
-		cursors: spotifyCursorSchema,
-		href: z.string(),
-		limit: z.number(),
-		next: z.string(),
-		total: z.number()
-	});
-}
-export type SpotifyCursorPaginatedResponse<ItemType> = {
-	items: ItemType[];
-	cursors: SpotifyCursor;
-	href: string;
-	limit: number;
-	next: string;
-	total: number;
-};
-
-export const artistSchema = z.object({
-	external_urls: externalUrlsSchema,
-	href: z.string(),
+export const spotifyArtistRefSchema = z.object({
+	external_urls: externalUrlsSchema.optional(),
+	href: z.string().optional(),
 	id: z.string(),
 	name: z.string(),
-	type: z.string(),
-	uri: z.string()
+	type: z.string().optional(),
+	uri: z.string().optional()
 });
-export type Artist = z.infer<typeof artistSchema>;
 
-export const spotifyArtistSchema = z.object({
-	external_urls: externalUrlsSchema,
-	followers: followersSchema,
-	genres: z.array(z.string()),
-	href: z.string(),
-	id: z.string(),
-	images: z.array(spotifyImageSchema),
-	name: z.string(),
-	popularity: z.number(),
-	type: typeSchema,
-	uri: z.string()
-});
-export type SpotifyArtist = z.infer<typeof spotifyArtistSchema>;
+export type SpotifyArtistRef = z.infer<typeof spotifyArtistRefSchema>;
 
 export const spotifyAlbumSchema = z.object({
-	album_type: z.string(),
-	artists: z.array(artistSchema),
-	available_markets: z.array(z.string()),
-	external_urls: externalUrlsSchema,
-	href: z.string(),
+	album_type: z.string().optional(),
+	artists: z.array(spotifyArtistRefSchema).optional(),
+	external_urls: externalUrlsSchema.optional(),
+	href: z.string().optional(),
 	id: z.string(),
-	images: z.array(spotifyImageSchema),
+	images: z.array(spotifyImageSchema).default([]),
 	name: z.string(),
-	release_date: z.string(),
-	release_date_precision: z.string(),
-	total_tracks: z.number(),
-	type: z.string(),
-	uri: z.string()
+	release_date: z.string().optional(),
+	release_date_precision: z.string().optional(),
+	total_tracks: z.number().optional(),
+	type: z.string().optional(),
+	uri: z.string().optional()
 });
+
 export type SpotifyAlbum = z.infer<typeof spotifyAlbumSchema>;
 
 export const spotifyTrackSchema = z.object({
 	album: spotifyAlbumSchema,
-	artists: z.array(artistSchema),
-	available_markets: z.array(z.string()),
-	disc_number: z.number(),
+	artists: z.array(spotifyArtistRefSchema).default([]),
+	available_markets: z.array(z.string()).optional(),
+	disc_number: z.number().optional(),
 	duration_ms: z.number(),
-	explicit: z.boolean(),
-	external_ids: externalIDSSchema,
+	explicit: z.boolean().optional(),
+	external_ids: z
+		.object({
+			isrc: z.string().optional()
+		})
+		.catchall(z.string())
+		.optional(),
 	external_urls: externalUrlsSchema,
-	href: z.string(),
-	id: z.string(),
-	is_local: z.boolean(),
+	href: z.string().optional(),
+	id: z.string().nullable(),
+	is_local: z.boolean().default(false),
 	name: z.string(),
-	popularity: z.number(),
-	preview_url: z.string(),
-	track_number: z.number(),
-	type: z.string(),
-	uri: z.string()
+	popularity: z.number().optional(),
+	preview_url: z.string().nullable().optional(),
+	track_number: z.number().optional(),
+	type: z.string().optional(),
+	uri: z.string().optional()
 });
+
 export type SpotifyTrack = z.infer<typeof spotifyTrackSchema>;
 
-export const spotifyProfileSchema = z.object({
-	display_name: z.string(),
-	email: z.string(),
+export const spotifyArtistSchema = z.object({
 	external_urls: externalUrlsSchema,
 	followers: followersSchema,
-	href: z.string(),
+	genres: z.array(z.string()).default([]),
+	href: z.string().optional(),
 	id: z.string(),
-	images: z.array(spotifyImageSchema),
+	images: z.array(spotifyImageSchema).default([]),
+	name: z.string(),
+	popularity: z.number().default(0),
+	type: z.string().optional(),
+	uri: z.string().optional()
+});
+
+export type SpotifyArtist = z.infer<typeof spotifyArtistSchema>;
+
+export const spotifyProfileSchema = z.object({
+	display_name: z.string().nullable(),
+	email: z.string(),
+	external_urls: externalUrlsSchema.optional(),
+	followers: followersSchema,
+	href: z.string().optional(),
+	id: z.string(),
+	images: z.array(spotifyImageSchema).default([]),
+	type: z.string().optional(),
+	uri: z.string().optional()
+});
+
+export type SpotifyProfile = z.infer<typeof spotifyProfileSchema>;
+
+export const spotifyPlaylistOwnerSchema = z.object({
+	display_name: z.string().nullable().optional(),
+	external_urls: externalUrlsSchema.optional(),
+	id: z.string()
+});
+
+export type SpotifyPlaylistOwner = z.infer<typeof spotifyPlaylistOwnerSchema>;
+
+export const spotifyPlaylistSchema = z.object({
+	collaborative: z.boolean().optional(),
+	description: z.string().nullable(),
+	external_urls: externalUrlsSchema,
+	followers: followersSchema.nullable().optional(),
+	href: z.string().optional(),
+	id: z.string(),
+	images: z.array(spotifyImageSchema).default([]),
+	name: z.string(),
+	owner: spotifyPlaylistOwnerSchema,
+	public: z.boolean().nullable(),
+	snapshot_id: z.string().optional(),
+	tracks: z.object({
+		href: z.string().optional(),
+		total: z.number()
+	}),
+	type: z.string().optional(),
+	uri: z.string().optional()
+});
+
+export type SpotifyPlaylist = z.infer<typeof spotifyPlaylistSchema>;
+
+export const playlistTrackSchema = z.object({
+	added_at: z.string().nullable().optional(),
+	added_by: spotifyPlaylistOwnerSchema.nullable().optional(),
+	is_local: z.boolean().default(false),
+	track: spotifyTrackSchema.nullable()
+});
+
+export type PlaylistTrack = z.infer<typeof playlistTrackSchema>;
+
+export const spotifyContextSchema = z.object({
+	external_urls: externalUrlsSchema.optional(),
+	href: z.string().optional(),
 	type: z.string(),
 	uri: z.string()
 });
-export type SpotifyProfile = z.infer<typeof spotifyProfileSchema>;
 
-export const spotifyRecentlyPlayedSchema = z.object({
-	context: spotifyContextSchema,
+export type SpotifyContext = z.infer<typeof spotifyContextSchema>;
+
+export const recentlyPlayedItemSchema = z.object({
+	context: spotifyContextSchema.nullable().optional(),
 	played_at: z.string(),
-	track: spotifyTrackSchema
+	track: spotifyTrackSchema.nullable()
 });
-export type SpotifyRecentlyPlayed = z.infer<typeof spotifyRecentlyPlayedSchema>;
+
+export type SpotifyRecentlyPlayed = z.infer<typeof recentlyPlayedItemSchema>;
 
 export const spotifyAudioFeaturesSchema = z
 	.object({
+		acousticness: z.number(),
 		danceability: z.number(),
+		duration_ms: z.number().optional(),
 		energy: z.number(),
+		id: z.string().optional(),
+		instrumentalness: z.number(),
 		key: z.number(),
+		liveness: z.number(),
 		loudness: z.number(),
 		mode: z.number(),
 		speechiness: z.number(),
-		acousticness: z.number(),
-		instrumentalness: z.number(),
-		liveness: z.number(),
-		valence: z.number(),
 		tempo: z.number(),
-		type: z.string(),
-		id: z.string(),
-		uri: z.string(),
-		track_href: z.string(),
-		analysis_url: z.string(),
-		duration_ms: z.number(),
-		time_signature: z.number()
+		time_signature: z.number(),
+		type: z.string().optional(),
+		uri: z.string().optional(),
+		valence: z.number()
 	})
-	.catchall(z.union([z.number(), z.string()]));
+	.catchall(z.union([z.string(), z.number(), z.boolean(), z.null()]));
+
 export type SpotifyAudioFeatures = z.infer<typeof spotifyAudioFeaturesSchema>;
 
-export const playlistTrackSchema = z.object({
-	href: z.string(),
-	total: z.number(),
-	added_at: z.string(),
-	added_by: spotifyProfileSchema,
-	is_local: z.boolean(),
-	track: spotifyTrackSchema
+export const spotifyCurrentlyPlayingSchema = z.object({
+	actions: z
+		.object({
+			disallows: z.record(z.string(), z.boolean()).optional()
+		})
+		.nullable()
+		.optional(),
+	context: spotifyContextSchema.nullable().optional(),
+	currently_playing_type: z.string().optional(),
+	is_playing: z.boolean(),
+	item: spotifyTrackSchema.nullable(),
+	progress_ms: z.number().nullable(),
+	timestamp: z.number().optional()
 });
-export type PlaylistTrack = z.infer<typeof playlistTrackSchema>;
 
-export const spotifyPlaylistSchema = z.object({
-	collaborative: z.boolean(),
-	external_urls: externalUrlsSchema,
-	id: z.string(),
-	images: z.array(spotifyImageSchema),
-	name: z.string(),
-	public: z.string(),
-	snapshot_id: z.string(),
-	tracks: createSpotifyPaginatedResponseSchema(playlistTrackSchema),
-	type: z.string(),
-	uri: z.string(),
-	description: z.string(),
-	followers: followersSchema
-});
-export type SpotifyPlaylist = z.infer<typeof spotifyPlaylistSchema>;
-
-export const disallowsSchema = z.object({
-	resuming: z.boolean()
-});
-export type Disallows = z.infer<typeof disallowsSchema>;
-
-export const actionsSchema = z.object({
-	disallows: disallowsSchema
-});
-export type Actions = z.infer<typeof actionsSchema>;
-
-export const spotifyNowPlayingResponseSchema = z.object({
-	timestamp: z.number(),
-	context: spotifyContextSchema,
-	progress_ms: z.number(),
-	item: spotifyTrackSchema,
-	currently_playing_type: z.string(),
-	actions: actionsSchema,
-	is_playing: z.boolean()
-});
-export type SpotifyNowPlayingResponse = z.infer<
-	typeof spotifyNowPlayingResponseSchema
+export type SpotifyCurrentlyPlaying = z.infer<
+	typeof spotifyCurrentlyPlayingSchema
 >;
+
+export function spotifyPaginatedSchema<T extends z.ZodType>(item: T) {
+	return z.object({
+		href: z.string().optional(),
+		items: z.array(item),
+		limit: z.number(),
+		next: z.string().nullable().optional(),
+		offset: z.number().default(0),
+		previous: z.string().nullable().optional(),
+		total: z.number()
+	});
+}
+
+export type SpotifyPaginatedResponse<T> = {
+	href?: string;
+	items: T[];
+	limit: number;
+	next?: string | null;
+	offset: number;
+	previous?: string | null;
+	total: number;
+};
+
+export const userPlaylistsPageSchema = spotifyPaginatedSchema(
+	spotifyPlaylistSchema
+);
+export type UserPlaylistsPage = z.infer<typeof userPlaylistsPageSchema>;
+
+export const topArtistsPageSchema = spotifyPaginatedSchema(spotifyArtistSchema);
+export type TopArtistsPage = z.infer<typeof topArtistsPageSchema>;
+
+export const topTracksPageSchema = spotifyPaginatedSchema(spotifyTrackSchema);
+export type TopTracksPage = z.infer<typeof topTracksPageSchema>;
+
+export const playlistTracksPageSchema = z.object({
+	href: z.string().optional(),
+	items: z.array(z.unknown()).transform((items) =>
+		items.flatMap((item) => {
+			const parsed = playlistTrackSchema.safeParse(item);
+			return parsed.success ? [parsed.data] : [];
+		})
+	),
+	limit: z.number(),
+	next: z.string().nullable().optional(),
+	offset: z.number().default(0),
+	previous: z.string().nullable().optional(),
+	total: z.number()
+});
+export type PlaylistTracksPage = z.infer<typeof playlistTracksPageSchema>;
+
+export const recentlyPlayedPageSchema = z.object({
+	cursors: z
+		.object({
+			after: z.string().optional(),
+			before: z.string().optional()
+		})
+		.optional(),
+	href: z.string().optional(),
+	items: z.array(z.unknown()).transform((items) =>
+		items.flatMap((item) => {
+			const parsed = recentlyPlayedItemSchema.safeParse(item);
+			return parsed.success ? [parsed.data] : [];
+		})
+	),
+	limit: z.number().optional(),
+	next: z.string().nullable().optional()
+});
+export type RecentlyPlayedPage = z.infer<typeof recentlyPlayedPageSchema>;
+
+export const artistTopTracksSchema = z.object({
+	tracks: z.array(spotifyTrackSchema)
+});
+export type ArtistTopTracks = z.infer<typeof artistTopTracksSchema>;
+
+export const followedArtistsSchema = z.object({
+	artists: spotifyPaginatedSchema(spotifyArtistSchema)
+});
+export type FollowedArtists = z.infer<typeof followedArtistsSchema>;
+
+export const spotifyTokenResponseSchema = z.object({
+	access_token: z.string(),
+	expires_in: z.number(),
+	refresh_token: z.string().optional(),
+	scope: z.string().optional(),
+	token_type: z.string()
+});
+
+export type SpotifyTokenResponse = z.infer<typeof spotifyTokenResponseSchema>;
+
+export const spotifyKeyNames = [
+	'C',
+	'C♯',
+	'D',
+	'D♯',
+	'E',
+	'F',
+	'F♯',
+	'G',
+	'G♯',
+	'A',
+	'A♯',
+	'B'
+] as const;
+
+export function describeKey(
+	key: number | null | undefined,
+	mode: number | null | undefined
+): string {
+	if (typeof key !== 'number' || key < 0 || key > 11) {
+		return 'Unknown';
+	}
+
+	const note = spotifyKeyNames[key] ?? 'Unknown';
+	const quality = mode === 1 ? 'major' : mode === 0 ? 'minor' : '';
+
+	return quality ? `${note} ${quality}` : note;
+}

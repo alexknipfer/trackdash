@@ -1,66 +1,59 @@
 {
-  "name": "trackdash",
-  "private": true,
-  "type": "module",
-  "imports": {
-    "#/*": "./src/*"
-  },
-  "scripts": {
-    "dev": "vite dev --port 3000",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "format": "biome format",
-    "lint": "biome lint",
-    "check": "biome check"
-  },
-  "dependencies": {
-    "@base-ui/react": "^1.3.0",
-    "@t3-oss/env-core": "^0.13.10",
-    "@tailwindcss/vite": "^4.1.18",
-    "@tanstack/react-devtools": "latest",
-    "@tanstack/react-query": "latest",
-    "@tanstack/react-query-devtools": "latest",
-    "@tanstack/react-router": "latest",
-    "@tanstack/react-router-devtools": "latest",
-    "@tanstack/react-router-ssr-query": "latest",
-    "@tanstack/react-start": "latest",
-    "@tanstack/router-plugin": "^1.132.0",
-    "@tanstack/start-server-core": "^1.167.10",
-    "better-auth": "^1.5.3",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "ky": "^2.0.0",
-    "lucide-react": "^0.577.0",
-    "nitro": "3.0.260415-beta",
-    "radix-ui": "^1.4.3",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.0.2",
-    "tailwindcss": "^4.1.18",
-    "tw-animate-css": "^1.3.6",
-    "zod": "^4.3.6"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.4.5",
-    "@tailwindcss/typography": "^0.5.16",
-    "@tanstack/devtools-vite": "latest",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/react": "^16.3.0",
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^5.1.4",
-    "jsdom": "^28.1.0",
-    "typescript": "^5.7.2",
-    "vite": "^7.3.1",
-    "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.0.5"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
-  }
+	"name": "trackdash",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#/*": "./src/*"
+	},
+	"scripts": {
+		"dev": "vite dev --port 3000",
+		"build": "vite build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit",
+		"format": "biome format",
+		"lint": "biome lint",
+		"check": "biome check"
+	},
+	"dependencies": {
+		"@t3-oss/env-core": "^0.13.11",
+		"@tailwindcss/vite": "^4.3.5",
+		"@tanstack/react-devtools": "^0.10.17",
+		"@tanstack/react-query": "^5.108.9",
+		"@tanstack/react-query-devtools": "^5.108.9",
+		"@tanstack/react-router": "^1.172.1",
+		"@tanstack/react-router-devtools": "^1.167.7",
+		"@tanstack/react-router-ssr-query": "^1.167.4",
+		"@tanstack/react-start": "^1.170.3",
+		"@tanstack/router-plugin": "^1.170.3",
+		"@tanstack/start-server-core": "^1.170.1",
+		"@ui-sdk/core": "^0.1.0-beta.26",
+		"@ui-sdk/react": "^0.1.0-beta.26",
+		"better-auth": "^1.7.32",
+		"clsx": "^2.1.1",
+		"ky": "^2.3.0",
+		"lucide-react": "^1.96.0",
+		"nitro": "^3.0.26122300",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"tailwind-merge": "^3.7.3",
+		"tailwindcss": "^4.3.5",
+		"tw-animate-css": "^1.5.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.12",
+		"@tailwindcss/typography": "^0.5.20",
+		"@tanstack/devtools-vite": "^0.8.8",
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/react": "^16.3.3",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.4.0",
+		"jsdom": "^31.3.0",
+		"typescript": "5.9.3",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	}
 }
