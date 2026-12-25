@@ -167,13 +167,19 @@
 		-webkit-text-size-adjust: 100%;
 		text-size-adjust: 100%;
 		scroll-behavior: smooth;
+		background-color: var(--background);
 	}
 
+	/*
+	 * The opaque base lives on `html`, never on `body`. `AmbientBackdrop` uses a
+	 * negative z-index, and a body background would paint over it in the root
+	 * stacking context, hiding the album art behind a flat color.
+	 */
 	body {
 		margin: 0;
 		min-height: 100svh;
 		overflow-x: hidden;
-		background-color: var(--background);
+		background-color: transparent;
 		color: var(--foreground);
 		font-family: var(--app-font-sans);
 		-webkit-font-smoothing: antialiased;
