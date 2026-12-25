@@ -17,7 +17,7 @@ const spotifyApi = ky.create({
 				try {
 					const response = await auth.api.getAccessToken({
 						body: {
-							providerId: 'spotify'
+							useAccountCookie: true
 						},
 						headers: getRequestHeaders()
 					});

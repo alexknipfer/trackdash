@@ -1,8 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import type { User } from 'better-auth';
-import { authClient } from '#/lib/auth/auth-client';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
+import { Button } from '#/components/ui/button';
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -10,7 +9,8 @@ import {
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
+} from '#/components/ui/dropdown-menu';
+import { authClient } from '#/lib/auth/auth-client';
 
 type Props = {
 	user: User;

@@ -16,8 +16,6 @@ export const Route = createFileRoute('/_protected/dashboard')({
 });
 
 function RouteComponent() {
-	const data = Route.useLoaderData();
-
 	return (
 		<div className="flex flex-row gap-2 px-3">
 			<Card className="w-full">

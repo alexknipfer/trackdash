@@ -1,0 +1,7 @@
+allowBuilds:
+  '@biomejs/biome': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  lightningcss: true
+minimumReleaseAgeExclude:
+  - vite@8.4.6
