@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import { GlassPanel } from '#/components/glass-panel';
 import { cn } from '#/lib/utils';
 
 type Props = {
@@ -11,11 +12,10 @@ type Props = {
 
 export function StatTile({ label, value, hint, icon: Icon, className }: Props) {
 	return (
-		<div
-			className={cn(
-				'glass glass-subtle rounded-[1.25rem] px-4 py-3.5',
-				className
-			)}
+		<GlassPanel
+			className={cn('rounded-row px-4 py-3.5', className)}
+			render={<div />}
+			tone="subtle"
 		>
 			<div className="flex items-center gap-2 text-[var(--muted-foreground)]">
 				{Icon && <Icon className="size-3.5" aria-hidden="true" />}
@@ -31,6 +31,6 @@ export function StatTile({ label, value, hint, icon: Icon, className }: Props) {
 					{hint}
 				</p>
 			)}
-		</div>
+		</GlassPanel>
 	);
 }

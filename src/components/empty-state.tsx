@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { GlassPanel } from '#/components/glass-panel';
 import { cn } from '#/lib/utils';
 
 type Props = {
@@ -18,11 +19,13 @@ export function EmptyState({
 	className
 }: Props) {
 	return (
-		<div
+		<GlassPanel
 			className={cn(
-				'glass glass-subtle flex flex-col items-center justify-center rounded-[var(--radius-glass)] px-6 py-14 text-center',
+				'flex flex-col items-center justify-center px-6 py-14 text-center',
 				className
 			)}
+			render={<div />}
+			tone="subtle"
 		>
 			{Icon && (
 				<span className="mb-4 grid size-14 place-items-center rounded-full bg-[var(--control-fill)] text-[var(--muted-foreground)]">
@@ -36,6 +39,6 @@ export function EmptyState({
 				</p>
 			)}
 			{action && <div className="mt-5">{action}</div>}
-		</div>
+		</GlassPanel>
 	);
 }

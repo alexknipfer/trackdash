@@ -5,7 +5,10 @@ export function Skeleton({ className, ...props }: ComponentProps<'div'>) {
 	return (
 		<div
 			aria-hidden="true"
-			className={cn('ui-skeleton rounded-[0.9rem]', className)}
+			className={cn(
+				'rounded-[0.9rem] [background-image:linear-gradient(100deg,color-mix(in_srgb,var(--foreground)_7%,transparent)_18%,color-mix(in_srgb,var(--foreground)_13%,transparent)_34%,color-mix(in_srgb,var(--foreground)_7%,transparent)_50%)] [background-size:220%_100%] animate-skeleton',
+				className
+			)}
 			{...props}
 		/>
 	);

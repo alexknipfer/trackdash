@@ -4,6 +4,7 @@ import { UsersRound } from 'lucide-react';
 import { z } from 'zod';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
 import { ArtistCard } from '#/components/artist-card';
+import { CardGrid } from '#/components/card-grid';
 import { EmptyState } from '#/components/empty-state';
 import { RouteError } from '#/components/error-state';
 import { PageHeader } from '#/components/page-header';
@@ -76,7 +77,7 @@ function ArtistsPage() {
 				{isPending ? (
 					<GridPageSkeleton count={18} withHeader={false} />
 				) : artists.length > 0 ? (
-					<div className="track-grid">
+					<CardGrid>
 						{artists.map((artist, index) => (
 							<ArtistCard
 								artist={artist}
@@ -85,7 +86,7 @@ function ArtistsPage() {
 								search={{ time_range }}
 							/>
 						))}
-					</div>
+					</CardGrid>
 				) : (
 					<EmptyState
 						description="Once you listen on Spotify, your top artists will appear here."

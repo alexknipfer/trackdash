@@ -16,6 +16,7 @@ import { SpotifyMark } from '#/components/brand/spotify-mark';
 import { AudioFeaturesRadar } from '#/components/charts/audio-features-radar';
 import { RouteError } from '#/components/error-state';
 import { GlassPanel } from '#/components/glass-panel';
+import { HeroPanel } from '#/components/hero-panel';
 import { DetailPageSkeleton } from '#/components/page-skeletons';
 import { StatTile } from '#/components/stat-tile';
 import { Button } from '#/components/ui/button';
@@ -74,7 +75,7 @@ function TrackDetailPage() {
 				</Link>
 
 				<GlassPanel radius="hero">
-					<div className="hero-panel">
+					<HeroPanel>
 						{cover ? (
 							<img
 								alt={`${track.album.name} cover`}
@@ -133,7 +134,7 @@ function TrackDetailPage() {
 								</Button>
 							</div>
 						</div>
-					</div>
+					</HeroPanel>
 				</GlassPanel>
 
 				<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">

@@ -6,6 +6,7 @@ import { SpotifyMark } from '#/components/brand/spotify-mark';
 import { EmptyState } from '#/components/empty-state';
 import { RouteError } from '#/components/error-state';
 import { GlassPanel } from '#/components/glass-panel';
+import { HeroPanel } from '#/components/hero-panel';
 import { DetailPageSkeleton } from '#/components/page-skeletons';
 import { Skeleton } from '#/components/skeleton';
 import { TrackRow } from '#/components/track-row';
@@ -88,7 +89,7 @@ function PlaylistDetailPage() {
 				</Link>
 
 				<GlassPanel radius="hero">
-					<div className="hero-panel">
+					<HeroPanel>
 						{cover ? (
 							<img
 								alt={`${playlist.name} cover`}
@@ -141,7 +142,7 @@ function PlaylistDetailPage() {
 								</Button>
 							</div>
 						</div>
-					</div>
+					</HeroPanel>
 				</GlassPanel>
 
 				{tracks.length > 0 ? (

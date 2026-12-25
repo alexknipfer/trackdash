@@ -15,38 +15,43 @@ export function ArtistCard({ artist, rank, search, className }: Props) {
 	const image = getImageBySize(artist.images, 300);
 
 	return (
-		<article className={cn('artist-card group relative', className)}>
+		<article className={cn('group relative', className)}>
 			<Link
-				className="artist-card__link"
+				className="flex flex-col items-center gap-[0.55rem] px-[0.3rem] pt-[0.55rem] pb-[0.7rem] rounded-[1.4rem] text-inherit no-underline transition-[transform,background-color] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[var(--row-hover)] motion-reduce:hover:translate-y-0"
 				params={{ artistId: artist.id }}
 				{...(search ? { search } : {})}
 				to="/dashboard/artists/$artistId"
 			>
-				<span className="artist-card__art-wrap">
+				<span className="relative block w-full">
 					{image ? (
 						<img
 							alt={`${artist.name} artwork`}
-							className="artist-card__art"
+							className="block aspect-square w-full rounded-full object-cover shadow-[0_18px_40px_-22px_rgba(10,10,28,0.7)]"
 							height={300}
 							loading="lazy"
 							src={image}
 							width={300}
 						/>
 					) : (
-						<span className="artist-card__art artist-card__art--empty" />
+						<span className="block aspect-square w-full rounded-full bg-[var(--muted)] object-cover shadow-[0_18px_40px_-22px_rgba(10,10,28,0.7)]" />
 					)}
 					{typeof rank === 'number' && (
-						<span className="artist-card__rank" aria-hidden="true">
+						<span
+							aria-hidden="true"
+							className="absolute top-[6%] left-[4%] grid h-[1.55rem] min-w-[1.55rem] place-items-center rounded-pill border border-[var(--glass-stroke)] bg-[var(--glass-fill-strong)] px-[0.3rem] text-[0.66rem] font-bold text-[var(--foreground)] shadow-[0_4px_12px_-6px_rgba(0,0,0,0.5)] backdrop-blur-[10px]"
+						>
 							{rank}
 						</span>
 					)}
 				</span>
-				<span className="artist-card__name">{artist.name}</span>
-				<span className="artist-card__meta">
+				<span className="max-w-full overflow-hidden text-center text-[0.9rem] font-semibold text-[var(--foreground)] tracking-[-0.01em] text-ellipsis whitespace-nowrap">
+					{artist.name}
+				</span>
+				<span className="text-[0.72rem] text-[var(--muted-foreground)]">
 					{formatCompactNumber(artist.followers.total)} followers
 				</span>
 			</Link>
-			<div className="artist-card__external">
+			<div className="absolute top-[0.9rem] right-2 z-[2] opacity-0 transition-opacity duration-[180ms] group-hover:opacity-100 group-focus-within:opacity-100 no-hover:opacity-100">
 				<ExternalLinkButton
 					href={artist.external_urls.spotify}
 					label={`Open ${artist.name} on Spotify`}

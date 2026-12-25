@@ -15,7 +15,7 @@ The old Next.js app (`alexknipfer/spotify-dashboard`) is the feature reference. 
 | Routing | TanStack Router 1.172, file-based |
 | Server state | TanStack Query 5.108 + `@tanstack/react-router-ssr-query` |
 | Components | `@ui-sdk/react` and `@ui-sdk/core` |
-| Styling | Tailwind CSS 4.3 plus custom glass CSS in `src/styles.css` |
+| Styling | Tailwind CSS 4.3; component recipes are utilities in the components |
 | Auth | Better Auth 1.7 with Spotify social login |
 | Validation | Zod 4 |
 | HTTP | ky 2 (server only) |
@@ -45,8 +45,10 @@ src/
     utils.ts             cn()
   routes/                TanStack file routes
   types/spotify.ts       Zod schemas, inferred types, key helpers
-  styles.css             Design tokens, glass recipes, fallbacks
+  styles.css             Tokens, state variants, base reset, keyframes
 ```
+
+Every component carries its own Tailwind utilities. `src/styles.css` holds only what utilities cannot express: `:root` / `.dark` tokens, the `@custom-variant` set, the `html`/`body` base reset and grain layer, and the `@keyframes` the `--animate-*` theme values reference. A recipe reaches more than one place as a component, never as a shared class string: `GlassPanel` and `GlassChrome` for the two glass fills, `ListRow` for dense rows, plus `CardGrid`, `HeroPanel`, `SectionHeading` and `Chip`.
 
 ## Route map
 
@@ -71,7 +73,7 @@ src/
 - Components: PascalCase named exports; route files also export `Route`.
 - Query keys: tuple-shaped factories in `queryKeys` (`['top-artists', range]`).
 - Server functions: verb-first names (`getArtistDetails`, `getPlaylistTracksPage`).
-- CSS classes: `glass*` for recipes, `ui-*` for styled ui-sdk parts, and component prefixes (`track-row__title`, `tab-bar__icon`).
+- Styling: Tailwind utilities in the component, no per-component CSS files. A recipe used more than once becomes a component (`GlassPanel`, `GlassChrome`, `ListRow`, `CardGrid`, `HeroPanel`, `SectionHeading`, `Chip`); anything used once stays inline where it renders. A style chosen by a prop stays a plain record (`buttonVariants`, `buttonSizes`), so `twMerge` can still let a caller's `className` win.
 - Spotify-friendly dates and durations go through `src/lib/format.ts`.
 
 ## ui-sdk usage
@@ -98,16 +100,17 @@ Rules:
 ## Glass design system rules
 
 - Tokens live in `:root` / `.dark` and are mapped into Tailwind via `@theme inline`. Use `var(--foreground)`, `var(--muted-foreground)`, `var(--glass-fill)`, etc., rather than hard-coded colors.
-- Recipes are defined once: `glass`, `glass-chrome`, `glass-subtle`, `glass-interactive`. Compose them; don’t re-implement blur/border/shadow.
+- The glass fills are defined once, in `glass-panel.tsx` (content panels) and `glass-chrome.tsx` (floating controls). Compose those components; don’t re-implement blur, edge or shadow.
+- State and fallback variants come from `@custom-variant` in `src/styles.css` (`no-backdrop-filter:`, `reduced-transparency:`, `contrast-more:`, `fine-pointer:`, `no-hover:`). Reach for those prefixes instead of raw `@media` blocks.
 - No more than one level of glass-on-glass. Dense rows use translucent fills, not nested blur.
 - Concentric radii: page panels 28px, hero panels 32px, list rows 20px, covers 24px, artists circular, controls pill.
 - In light mode, ambient color comes from actual artwork. `AmbientBackdrop` accepts up to three images, blurs them at 64px, evens out their tone with `--ambient-tone`, and puts a scrim above.
 - Keep text out of the artwork layer; the scrim protects 4.5:1 body contrast.
-- Mandatory fallbacks: no-backdrop-filter, `prefers-reduced-transparency`, `prefers-contrast`, `prefers-reduced-motion`. Do not remove them.
+- Mandatory fallbacks: no-backdrop-filter, `prefers-reduced-transparency`, `prefers-contrast`, `prefers-reduced-motion`. Do not remove them. `GlassPanel` and `GlassChrome` already carry the first three, and the global reduced-motion reset in `src/styles.css` covers animation and transition durations.
 - Motion is 180–320ms with `cubic-bezier(0.22, 1, 0.36, 1)`. No animation library.
 - Keep fills translucent: the backdrop supplies the color. Lower contrast in the `--ambient-tone` / `--glass-chrome-tone` filters protects text, so re-check white and black artwork when changing them.
 - Floating bars (header capsules, tab bar, now playing) take `ref={glassLens}` from `src/lib/glass-lens.ts`, which refracts content at the edges in Chromium and falls back to plain blur elsewhere. Don’t use it on page panels.
-- Only floating controls are liquid glass (`glass-chrome`, tab bar, now playing, menus). Content panels are borderless translucent fills. Don’t outline surfaces; glass edges come from `--glass-edge`.
+- Only floating controls are liquid glass (`GlassChrome`: header capsules, tab bar, now playing, menus). Content panels are borderless translucent fills (`GlassPanel`). Don’t outline surfaces; glass edges come from `--glass-edge`.
 - Dark mode uses a flat background with no ambient artwork. No pointer-following effects.
 
 ## Server functions and queries
@@ -176,7 +179,8 @@ Static audits:
 
 ```bash
 rg -n "@ui-sdk/react/" src | sort                                   # per-entry imports
-rg -n "backdrop-filter" src/styles.css                              # glass recipes exist
+rg -n "no-backdrop-filter:|reduced-transparency:|contrast-more:" src/components/glass-panel.tsx src/components/glass-chrome.tsx  # glass keeps the fallbacks
+rg -n "backdrop-filter" src/styles.css                              # only the custom variants mention it
 ```
 
 Authenticated pages need real Spotify OAuth. Without it, rely on build, unit, and SSR checks and state that authenticated visual QA was not possible.
@@ -186,5 +190,9 @@ Authenticated pages need real Spotify OAuth. Without it, rely on build, unit, an
 - `pnpm-workspace.yaml` holds `allowBuilds`; pnpm 12 no longer reads the `pnpm` field in `package.json`.
 - Vitest uses `vitest.config.ts`; Vite uses `vite.config.ts`.
 - Do not add `@tanstack/react-router` devtools twice; the Query devtools panel is wired next to the router panel in development.
+- Tailwind reads class names from source text, so never build one by interpolation (`` `bg-[var(${token})]` `` generates nothing). Write the full class out, or move it into the component that owns it.
+- `cn` is `twMerge`, so a `className` passed to a wrapper wins over the recipe behind it — that is how `EmptyState` opts out of its glass fill. Avoid two utilities of the same property unless twMerge can order them.
+- `GlassPanel`, `GlassChrome` and `ListRow` take a `render` prop instead of wrapping their element: their styles are the box itself, so a wrapper would add an element and a second glass layer. They build it with `renderElement` from `@ui-sdk/react/primitive`, which merges refs and class names from the render element — worth keeping, since a hand-rolled `cloneElement` drops both.
 - The `darkreader-lock` meta tag in `__root.tsx` stops the Dark Reader extension from rewriting server HTML and causing hydration errors. Keep it.
+- `pnpm build` needs no `.env`, but importing `src/env/env.server.ts` under Vitest does; tests that pull in server Spotify code need the four env vars set.
 - `useHydrated` from `@tanstack/react-router` gates timezone formatting on the recently played page to keep SSR and hydration identical. Don't add it for theme state (`useTheme` has server snapshots), client-side queries, or popups.

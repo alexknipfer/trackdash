@@ -3,8 +3,10 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { LogOut, Monitor, Moon, Sun } from 'lucide-react';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
 import { SpotifyMark } from '#/components/brand/spotify-mark';
+import { Chip, ChipRow } from '#/components/chip';
 import { RouteError } from '#/components/error-state';
 import { GlassPanel } from '#/components/glass-panel';
+import { HeroPanel } from '#/components/hero-panel';
 import { PageHeader } from '#/components/page-header';
 import { DetailPageSkeleton } from '#/components/page-skeletons';
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
@@ -63,7 +65,7 @@ function ProfilePage() {
 				/>
 
 				<GlassPanel radius="hero">
-					<div className="hero-panel">
+					<HeroPanel>
 						<Avatar className="size-28 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] sm:size-32">
 							{avatar ? <AvatarImage src={avatar} alt="" /> : null}
 							<AvatarFallback className="text-2xl">
@@ -82,17 +84,11 @@ function ProfilePage() {
 								{profile.email}
 							</p>
 
-							<div className="mt-3 flex flex-wrap gap-2">
-								<span className="chip">
-									{formatNumber(profile.followers.total)} followers
-								</span>
-								<span className="chip">
-									{formatNumber(followingCount)} following
-								</span>
-								<span className="chip">
-									{formatNumber(playlistCount)} playlists
-								</span>
-							</div>
+							<ChipRow className="mt-3 gap-2">
+								<Chip>{formatNumber(profile.followers.total)} followers</Chip>
+								<Chip>{formatNumber(followingCount)} following</Chip>
+								<Chip>{formatNumber(playlistCount)} playlists</Chip>
+							</ChipRow>
 
 							<div className="mt-4">
 								<Button
@@ -111,7 +107,7 @@ function ProfilePage() {
 								</Button>
 							</div>
 						</div>
-					</div>
+					</HeroPanel>
 				</GlassPanel>
 
 				<div className="grid gap-4 lg:grid-cols-2">
@@ -173,13 +169,11 @@ function ProfilePage() {
 						The genres your top artists share most often.
 					</p>
 					{topGenres.length > 0 ? (
-						<div className="chip-row mt-3">
+						<ChipRow className="mt-3">
 							{topGenres.map((genre) => (
-								<span className="chip" key={genre}>
-									{genre}
-								</span>
+								<Chip key={genre}>{genre}</Chip>
 							))}
-						</div>
+						</ChipRow>
 					) : (
 						<p className="mt-3 text-[0.82rem] text-[var(--muted-foreground)]">
 							No genres in your current top artists.

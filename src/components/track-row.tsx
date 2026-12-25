@@ -1,12 +1,19 @@
 import { Link } from '@tanstack/react-router';
-import { ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
+import {
+	ListRow,
+	ListRowArt,
+	ListRowAside,
+	ListRowChevron,
+	ListRowCopy,
+	ListRowMeta,
+	ListRowTitle
+} from '#/components/list-row';
 import {
 	formatRelativeTime,
 	getImageBySize,
 	millisToMinutesAndSeconds
 } from '#/lib/format';
-import { cn } from '#/lib/utils';
 import type { SpotifyTimeRange, SpotifyTrack } from '#/types/spotify';
 
 type Props = {
@@ -30,30 +37,21 @@ export function TrackRow({
 }: Props) {
 	const cover = getImageBySize(track.album.images, 96, undefined);
 	const artists = track.artists.map((artist) => artist.name).join(', ');
-	const primary = (
-		<>
-			<span className="track-row__art-wrap">
-				{cover ? (
-					<img
-						alt=""
-						className="track-row__art"
-						height={48}
-						loading="lazy"
-						src={cover}
-						width={48}
-					/>
-				) : (
-					<span className="track-row__art track-row__art--empty" />
-				)}
-				{typeof rank === 'number' && (
-					<span className="track-row__rank" aria-hidden="true">
-						{rank}
-					</span>
-				)}
-			</span>
-			<span className="track-row__copy">
-				<span className="track-row__title">{track.name}</span>
-				<span className="track-row__meta">
+	// A track without an id is not playable, so the row stays a plain div.
+	const render = track.id ? (
+		<Link
+			params={{ trackId: track.id }}
+			{...(search ? { search } : {})}
+			to="/dashboard/tracks/$trackId"
+		/>
+	) : undefined;
+
+	return (
+		<ListRow className={className} render={render}>
+			<ListRowArt rank={rank} src={cover} />
+			<ListRowCopy>
+				<ListRowTitle>{track.name}</ListRowTitle>
+				<ListRowMeta>
 					{secondary ?? (
 						<>
 							{artists}
@@ -61,52 +59,21 @@ export function TrackRow({
 							{track.album.name}
 						</>
 					)}
-				</span>
-			</span>
-		</>
-	);
-
-	const meta = (
-		<span className="track-row__aside">
-			{playedAt && (
-				<span className="track-row__played">
-					{formatRelativeTime(playedAt)}
-				</span>
-			)}
-			{showDuration && (
-				<span className="track-row__duration">
-					{millisToMinutesAndSeconds(track.duration_ms)}
-				</span>
-			)}
-			{track.id && (
-				<ChevronRight
-					aria-hidden="true"
-					className="track-row__chevron size-4"
-				/>
-			)}
-		</span>
-	);
-
-	const classes = cn('track-row', className);
-
-	if (!track.id) {
-		return (
-			<div className={classes}>
-				{primary}
-				{meta}
-			</div>
-		);
-	}
-
-	return (
-		<Link
-			className={classes}
-			params={{ trackId: track.id }}
-			{...(search ? { search } : {})}
-			to="/dashboard/tracks/$trackId"
-		>
-			{primary}
-			{meta}
-		</Link>
+				</ListRowMeta>
+			</ListRowCopy>
+			<ListRowAside>
+				{playedAt && (
+					<span className="hidden text-[0.72rem] whitespace-nowrap sm:inline">
+						{formatRelativeTime(playedAt)}
+					</span>
+				)}
+				{showDuration && (
+					<span className="text-[0.78rem] tabular-nums">
+						{millisToMinutesAndSeconds(track.duration_ms)}
+					</span>
+				)}
+				{track.id && <ListRowChevron />}
+			</ListRowAside>
+		</ListRow>
 	);
 }

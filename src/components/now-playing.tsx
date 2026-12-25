@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ExternalLinkButton } from '#/components/external-link-button';
+import { GlassChrome } from '#/components/glass-chrome';
 import {
 	Progress,
 	ProgressIndicator,
@@ -56,7 +57,12 @@ export function NowPlaying() {
 	const artists = track.artists.map((artist) => artist.name).join(', ');
 
 	return (
-		<aside className="now-playing" aria-label="Now playing" ref={glassLens}>
+		<GlassChrome
+			aria-label="Now playing"
+			className="fixed right-3 bottom-[calc(6.4rem+env(safe-area-inset-bottom,0px))] left-3 z-[44] flex items-center gap-[0.7rem] px-[0.7rem] py-[0.6rem] rounded-[1.6rem] md:right-6 md:bottom-6 md:left-auto md:w-84"
+			ref={glassLens}
+			render={<aside />}
+		>
 			<div className="flex min-w-0 items-center gap-2.5">
 				{track.id ? (
 					<Link
@@ -67,20 +73,20 @@ export function NowPlaying() {
 						{cover ? (
 							<img
 								alt=""
-								className="now-playing__art"
+								className="size-[2.7rem] shrink-0 rounded-[0.7rem] object-cover"
 								height={64}
 								src={cover}
 								width={64}
 							/>
 						) : (
-							<span className="now-playing__art" />
+							<span className="size-[2.7rem] shrink-0 rounded-[0.7rem] object-cover" />
 						)}
 					</Link>
 				) : (
 					cover && (
 						<img
 							alt=""
-							className="now-playing__art"
+							className="size-[2.7rem] shrink-0 rounded-[0.7rem] object-cover"
 							height={64}
 							src={cover}
 							width={64}
@@ -88,24 +94,28 @@ export function NowPlaying() {
 					)
 				)}
 
-				<div className="now-playing__body">
+				<div className="min-w-0 flex-1">
 					{track.id ? (
 						<Link
-							className="now-playing__title block"
+							className="block overflow-hidden text-[0.8rem] font-semibold text-ellipsis whitespace-nowrap"
 							params={{ trackId: track.id }}
 							to="/dashboard/tracks/$trackId"
 						>
 							{track.name}
 						</Link>
 					) : (
-						<p className="now-playing__title">{track.name}</p>
+						<p className="overflow-hidden text-[0.8rem] font-semibold text-ellipsis whitespace-nowrap">
+							{track.name}
+						</p>
 					)}
-					<p className="now-playing__meta">{artists}</p>
+					<p className="overflow-hidden text-[0.7rem] text-[var(--muted-foreground)] text-ellipsis whitespace-nowrap">
+						{artists}
+					</p>
 				</div>
 
 				<span
 					aria-hidden="true"
-					className="now-playing__state"
+					className="grid size-[1.8rem] shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--accent)_18%,transparent)] text-[var(--accent)]"
 					title={data?.is_playing ? 'Playing' : 'Paused'}
 				>
 					{data?.is_playing ? (
@@ -122,7 +132,7 @@ export function NowPlaying() {
 				/>
 			</div>
 
-			<div className="now-playing__progress">
+			<div className="mt-[0.35rem]">
 				<Progress
 					aria-label={`Playback progress for ${track.name}`}
 					max={100}
@@ -133,6 +143,6 @@ export function NowPlaying() {
 					</ProgressTrack>
 				</Progress>
 			</div>
-		</aside>
+		</GlassChrome>
 	);
 }
