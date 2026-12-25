@@ -1,5 +1,4 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
-import { AmbientBackdrop } from '#/components/ambient-backdrop';
 import { AppHeader } from '#/components/app-header';
 import { NowPlaying } from '#/components/now-playing';
 import { TabBar } from '#/components/tab-bar';
@@ -29,7 +28,6 @@ function ProtectedLayout() {
 			<a className="skip-link" href="#main">
 				Skip to content
 			</a>
-			<AmbientBackdrop drift />
 			<AppHeader user={user} />
 			<main className="app-main" id="main">
 				<Outlet />

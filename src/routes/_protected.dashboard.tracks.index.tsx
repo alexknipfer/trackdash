@@ -82,6 +82,7 @@ function TracksPage() {
 							<TrackRow
 								key={`${track.id}-${index}`}
 								rank={index + 1}
+								search={{ time_range }}
 								track={track}
 							/>
 						))}

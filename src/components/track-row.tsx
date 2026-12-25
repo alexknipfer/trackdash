@@ -7,7 +7,7 @@ import {
 	millisToMinutesAndSeconds
 } from '#/lib/format';
 import { cn } from '#/lib/utils';
-import type { SpotifyTrack } from '#/types/spotify';
+import type { SpotifyTimeRange, SpotifyTrack } from '#/types/spotify';
 
 type Props = {
 	track: SpotifyTrack;
@@ -15,6 +15,7 @@ type Props = {
 	secondary?: ReactNode;
 	playedAt?: string;
 	showDuration?: boolean;
+	search?: { time_range: SpotifyTimeRange };
 	className?: string;
 };
 
@@ -24,6 +25,7 @@ export function TrackRow({
 	secondary,
 	playedAt,
 	showDuration = true,
+	search,
 	className
 }: Props) {
 	const cover = getImageBySize(track.album.images, 96, undefined);
@@ -100,6 +102,7 @@ export function TrackRow({
 		<Link
 			className={classes}
 			params={{ trackId: track.id }}
+			{...(search ? { search } : {})}
 			to="/dashboard/tracks/$trackId"
 		>
 			{primary}

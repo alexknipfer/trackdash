@@ -78,7 +78,12 @@ function ArtistsPage() {
 				) : artists.length > 0 ? (
 					<div className="track-grid">
 						{artists.map((artist, index) => (
-							<ArtistCard artist={artist} key={artist.id} rank={index + 1} />
+							<ArtistCard
+								artist={artist}
+								key={artist.id}
+								rank={index + 1}
+								search={{ time_range }}
+							/>
 						))}
 					</div>
 				) : (

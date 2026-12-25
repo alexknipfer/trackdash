@@ -77,9 +77,9 @@ function ProfilePage() {
 							<p className="font-semibold text-[0.66rem] text-[var(--muted-foreground)] uppercase tracking-[0.14em]">
 								Spotify profile
 							</p>
-							<h1 className="mt-1 font-semibold text-[clamp(1.8rem,6vw,3rem)] leading-[0.98] tracking-[-0.04em]">
+							<h2 className="mt-1 font-semibold text-[clamp(1.8rem,6vw,3rem)] leading-[0.98] tracking-[-0.04em]">
 								{name}
-							</h1>
+							</h2>
 							<p className="mt-1.5 text-[0.9rem] text-[var(--muted-foreground)]">
 								{profile.email}
 							</p>
@@ -124,7 +124,9 @@ function ProfilePage() {
 									Appearance
 								</h2>
 								<p className="mt-1 text-[0.83rem] text-[var(--muted-foreground)]">
-									Auto follows your system setting. Currently {resolvedTheme}.
+									{hydrated
+										? `Auto follows your system setting. Currently ${resolvedTheme}.`
+										: 'Auto follows your system setting.'}
 								</p>
 							</div>
 						</div>

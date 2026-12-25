@@ -16,7 +16,16 @@ export function millisToMinutesAndSeconds(millis: number): string {
 	return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 }
 
-export function formatNumber(value: number, locale = 'en-US'): string {
+/**
+ * The app copy is English, so formatting must not follow the visitor's locale.
+ * A fixed locale keeps server and browser output identical during hydration.
+ */
+export const APP_LOCALE = 'en-US';
+
+export function formatNumber(
+	value: number,
+	locale: string = APP_LOCALE
+): string {
 	if (!Number.isFinite(value)) {
 		return '0';
 	}
@@ -26,7 +35,10 @@ export function formatNumber(value: number, locale = 'en-US'): string {
 	}).format(value);
 }
 
-export function formatCompactNumber(value: number, locale = 'en-US'): string {
+export function formatCompactNumber(
+	value: number,
+	locale: string = APP_LOCALE
+): string {
 	if (!Number.isFinite(value)) {
 		return '0';
 	}
@@ -83,14 +95,17 @@ export function formatRelativeTime(
 	return formatLongDate(date);
 }
 
-export function formatLongDate(input: string | number | Date): string {
+export function formatLongDate(
+	input: string | number | Date,
+	locale: string = APP_LOCALE
+): string {
 	const date = input instanceof Date ? input : new Date(input);
 
 	if (Number.isNaN(date.getTime())) {
 		return '';
 	}
 
-	return new Intl.DateTimeFormat(undefined, {
+	return new Intl.DateTimeFormat(locale, {
 		weekday: 'long',
 		month: 'long',
 		day: 'numeric',

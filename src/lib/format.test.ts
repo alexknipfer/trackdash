@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+	APP_LOCALE,
 	formatCompactNumber,
+	formatLongDate,
 	formatNumber,
 	formatRelativeTime,
 	getImageBySize,
@@ -28,10 +30,28 @@ describe('millisToMinutesAndSeconds', () => {
 });
 
 describe('number formatting', () => {
-	it('formats grouped and compact numbers', () => {
-		expect(formatNumber(1_284_912)).toMatch(/1[,.]284[,.]912/);
-		expect(formatCompactNumber(1_284_912)).toMatch(/1[.,]3M/);
+	it('pins formatting to the app locale', () => {
+		expect(APP_LOCALE).toBe('en-US');
+		expect(formatNumber(1_284_912)).toBe('1,284,912');
+		expect(formatNumber(999)).toBe('999');
+		expect(formatCompactNumber(1_284_912)).toBe('1.3M');
 		expect(formatCompactNumber(Number.NaN)).toBe('0');
+	});
+
+	it('keeps an explicit locale override working', () => {
+		expect(formatNumber(1_284_912, 'de-DE')).toBe('1.284.912');
+	});
+});
+
+describe('long dates', () => {
+	it('uses English month and weekday names regardless of locale', () => {
+		expect(formatLongDate(new Date(2025, 3, 21, 12))).toBe(
+			'Monday, April 21, 2025'
+		);
+	});
+
+	it('returns an empty string for invalid dates', () => {
+		expect(formatLongDate('not-a-date')).toBe('');
 	});
 });
 

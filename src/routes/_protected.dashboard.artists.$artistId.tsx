@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowLeft, Disc3, Headphones, TrendingUp } from 'lucide-react';
+import { z } from 'zod';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
 import { SpotifyMark } from '#/components/brand/spotify-mark';
 import { EmptyState } from '#/components/empty-state';
@@ -16,9 +17,15 @@ import {
 	getImageBySize
 } from '#/lib/format';
 import { artistQuery } from '#/lib/spotify/queries';
+import { spotifyTimeRangeSchema } from '#/types/spotify';
+
+const detailSearchSchema = z.object({
+	time_range: spotifyTimeRangeSchema.optional()
+});
 
 export const Route = createFileRoute('/_protected/dashboard/artists/$artistId')(
 	{
+		validateSearch: (search) => detailSearchSchema.parse(search),
 		pendingMs: 150,
 		pendingMinMs: 300,
 		loader: async ({ context, params }) =>
@@ -38,6 +45,7 @@ export const Route = createFileRoute('/_protected/dashboard/artists/$artistId')(
 
 function ArtistDetailPage() {
 	const { artistId } = Route.useParams();
+	const { time_range } = Route.useSearch();
 	const { data } = useQuery(artistQuery(artistId));
 
 	if (!data) {
@@ -55,7 +63,7 @@ function ArtistDetailPage() {
 			<div className="space-y-4">
 				<Link
 					className="inline-flex items-center gap-1.5 text-[0.8rem] font-semibold text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
-					search={{ time_range: 'long_term' }}
+					search={{ time_range: time_range ?? 'long_term' }}
 					to="/dashboard/artists"
 				>
 					<ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -154,6 +162,7 @@ function ArtistDetailPage() {
 									<TrackRow
 										key={`${track.id}-${index}`}
 										rank={index + 1}
+										search={{ time_range: time_range ?? 'long_term' }}
 										track={track}
 									/>
 								))
