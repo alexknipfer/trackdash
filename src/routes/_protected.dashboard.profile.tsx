@@ -14,7 +14,6 @@ import {
 	SegmentedControlIndicator,
 	SegmentedControlItem
 } from '#/components/ui/segmented-control';
-import { useHydrated } from '#/hooks/use-hydrated';
 import { authClient } from '#/lib/auth/auth-client';
 import { formatNumber, getImageBySize, getInitials } from '#/lib/format';
 import { accountSummaryQuery } from '#/lib/spotify/queries';
@@ -41,7 +40,6 @@ const themeOptions = [
 ] as const;
 
 function ProfilePage() {
-	const hydrated = useHydrated();
 	const navigate = useNavigate();
 	const { data } = useQuery(accountSummaryQuery());
 	const { mode, resolvedTheme, setTheme } = useTheme();
@@ -124,34 +122,25 @@ function ProfilePage() {
 									Appearance
 								</h2>
 								<p className="mt-1 text-[0.83rem] text-[var(--muted-foreground)]">
-									{hydrated
-										? `Auto follows your system setting. Currently ${resolvedTheme}.`
-										: 'Auto follows your system setting.'}
+									Auto follows your system setting. Currently {resolvedTheme}.
 								</p>
 							</div>
 						</div>
 
 						<div className="mt-4">
-							{hydrated ? (
-								<SegmentedControl
-									aria-label="Appearance"
-									onValueChange={(value) => setTheme(value as ThemeMode)}
-									value={mode}
-								>
-									<SegmentedControlIndicator />
-									{themeOptions.map((option) => (
-										<SegmentedControlItem
-											key={option.value}
-											value={option.value}
-										>
-											<option.icon aria-hidden="true" />
-											{option.label}
-										</SegmentedControlItem>
-									))}
-								</SegmentedControl>
-							) : (
-								<span className="ui-skeleton block h-9 w-full max-w-[18rem] rounded-full" />
-							)}
+							<SegmentedControl
+								aria-label="Appearance"
+								onValueChange={(value) => setTheme(value as ThemeMode)}
+								value={mode}
+							>
+								<SegmentedControlIndicator />
+								{themeOptions.map((option) => (
+									<SegmentedControlItem key={option.value} value={option.value}>
+										<option.icon aria-hidden="true" />
+										{option.label}
+									</SegmentedControlItem>
+								))}
+							</SegmentedControl>
 						</div>
 					</GlassPanel>
 

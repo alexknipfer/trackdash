@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useHydrated } from '@tanstack/react-router';
 import { Clock3 } from 'lucide-react';
 import { useMemo } from 'react';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
@@ -9,7 +9,6 @@ import { GlassPanel } from '#/components/glass-panel';
 import { PageHeader } from '#/components/page-header';
 import { ListPageSkeleton } from '#/components/page-skeletons';
 import { TrackRow } from '#/components/track-row';
-import { useHydrated } from '#/hooks/use-hydrated';
 import { formatLongDate } from '#/lib/format';
 import { recentlyPlayedQuery } from '#/lib/spotify/queries';
 import type { SpotifyRecentlyPlayed } from '#/types/spotify';

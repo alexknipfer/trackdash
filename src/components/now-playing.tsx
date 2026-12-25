@@ -8,16 +8,13 @@ import {
 	ProgressIndicator,
 	ProgressTrack
 } from '#/components/ui/progress';
-import { useHydrated } from '#/hooks/use-hydrated';
 import { getImageBySize } from '#/lib/format';
 import { glassLens } from '#/lib/glass-lens';
 import { nowPlayingQuery } from '#/lib/spotify/queries';
 
 export function NowPlaying() {
-	const hydrated = useHydrated();
 	const { data } = useQuery({
 		...nowPlayingQuery(),
-		enabled: hydrated,
 		retry: false
 	});
 
@@ -48,7 +45,7 @@ export function NowPlaying() {
 		return () => window.clearInterval(interval);
 	}, [data?.is_playing]);
 
-	if (!hydrated || !track) {
+	if (!track) {
 		return null;
 	}
 

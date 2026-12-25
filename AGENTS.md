@@ -33,7 +33,6 @@ src/
     charts/              AudioFeaturesRadar (hand-built SVG)
     ui/                  Styled ui-sdk wrappers, one file per entry
     *.tsx                Shell, cards, rows, states, skeletons
-  hooks/                 useHydrated
   lib/
     auth/                Better Auth client, server instance, session fns
     spotify/
@@ -188,4 +187,4 @@ Authenticated pages need real Spotify OAuth. Without it, rely on build, unit, an
 - Vitest uses `vitest.config.ts`; Vite uses `vite.config.ts`.
 - Do not add `@tanstack/react-router` devtools twice; the Query devtools panel is wired next to the router panel in development.
 - The `darkreader-lock` meta tag in `__root.tsx` stops the Dark Reader extension from rewriting server HTML and causing hydration errors. Keep it.
-- `useHydrated` gates timezone formatting, theme controls, and the now-playing query to keep SSR and hydration identical.
+- `useHydrated` from `@tanstack/react-router` gates timezone formatting on the recently played page to keep SSR and hydration identical. Don't add it for theme state (`useTheme` has server snapshots), client-side queries, or popups.

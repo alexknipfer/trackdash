@@ -23,7 +23,6 @@ import {
 	MenuSeparator,
 	MenuTrigger
 } from '#/components/ui/menu';
-import { useHydrated } from '#/hooks/use-hydrated';
 import { authClient } from '#/lib/auth/auth-client';
 import { formatNumber, getInitials } from '#/lib/format';
 import { accountSummaryQuery } from '#/lib/spotify/queries';
@@ -43,12 +42,11 @@ const themeOptions = [
 
 export function ProfileMenu({ user, className }: Props) {
 	const navigate = useNavigate();
-	const hydrated = useHydrated();
 	const { mode, setTheme } = useTheme();
 	const [open, setOpen] = useState(false);
 	const { data: summary } = useQuery({
 		...accountSummaryQuery(),
-		enabled: hydrated && open,
+		enabled: open,
 		staleTime: 60_000
 	});
 
@@ -144,26 +142,22 @@ export function ProfileMenu({ user, className }: Props) {
 
 				<MenuSeparator />
 
-				{hydrated ? (
-					<MenuGroup>
-						<MenuGroupLabel>Appearance</MenuGroupLabel>
-						<MenuRadioGroup
-							value={mode}
-							onValueChange={(value) => setTheme(value as ThemeMode)}
-						>
-							{themeOptions.map((option) => (
-								<MenuRadioItem key={option.value} value={option.value}>
-									<MenuItemIcon>
-										<option.icon />
-									</MenuItemIcon>
-									{option.label}
-								</MenuRadioItem>
-							))}
-						</MenuRadioGroup>
-					</MenuGroup>
-				) : (
-					<div className="h-24" aria-hidden="true" />
-				)}
+				<MenuGroup>
+					<MenuGroupLabel>Appearance</MenuGroupLabel>
+					<MenuRadioGroup
+						value={mode}
+						onValueChange={(value) => setTheme(value as ThemeMode)}
+					>
+						{themeOptions.map((option) => (
+							<MenuRadioItem key={option.value} value={option.value}>
+								<MenuItemIcon>
+									<option.icon />
+								</MenuItemIcon>
+								{option.label}
+							</MenuRadioItem>
+						))}
+					</MenuRadioGroup>
+				</MenuGroup>
 
 				<MenuSeparator />
 
