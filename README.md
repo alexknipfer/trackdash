@@ -115,7 +115,7 @@ src/
 
 - Spotify calls live only in `src/lib/spotify/spotify.server.ts` behind a ky client. An authorized middleware resolves the current Better Auth Spotify access token on every request.
 - `spotify.functions.ts` wraps the client in typed TanStack Start server functions with Zod validators.
-- `queries.ts` defines stable query keys and options. Route loaders call `context.queryClient.ensureQueryData(...)`, so SSR hydrates a warm cache and back navigation is instant.
+- `queries.ts` defines stable query keys and options. Route loaders call `context.queryClient.query({ ...query, staleTime: 'static' })`, so SSR hydrates a warm cache and back navigation is instant.
 - Paginated pages use `useInfiniteQuery`. The first page is fetched in the loader and passed as `initialData`; “Load more” returns `fetchNextPage()` from a ui-sdk Button so the pending state is real.
 - Now playing is client-only (`enabled: hydrated`) and polls every 30 seconds while the tab is visible.
 

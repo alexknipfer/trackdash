@@ -20,9 +20,10 @@ export const Route = createFileRoute('/_protected/dashboard/playlists/')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		const first = await context.queryClient.ensureQueryData(
-			playlistsFirstPageQuery()
-		);
+		const first = await context.queryClient.query({
+			...playlistsFirstPageQuery(),
+			staleTime: 'static'
+		});
 
 		return { first };
 	},
@@ -47,8 +48,8 @@ function PlaylistsPage() {
 			}
 		});
 
-	const playlists = data?.pages.flatMap((page) => page.items) ?? [];
-	const total = data?.pages[0]?.total ?? 0;
+	const playlists = data.pages.flatMap((page) => page.items);
+	const total = data.pages[0].total;
 	const ambient = playlists
 		.slice(0, 3)
 		.flatMap((playlist) => playlist.images.slice(-1));

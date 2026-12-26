@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import {
 	Disc3,
@@ -33,7 +33,10 @@ export const Route = createFileRoute('/_protected/dashboard/')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		await context.queryClient.ensureQueryData(dashboardQuery());
+		await context.queryClient.query({
+			...dashboardQuery(),
+			staleTime: 'static'
+		});
 	},
 	head: () => ({
 		meta: [{ title: 'Overview · trackdash' }]
@@ -44,11 +47,7 @@ export const Route = createFileRoute('/_protected/dashboard/')({
 });
 
 function OverviewPage() {
-	const { data } = useQuery(dashboardQuery());
-
-	if (!data) {
-		return <OverviewSkeleton />;
-	}
+	const { data } = useSuspenseQuery(dashboardQuery());
 
 	const { profile, followingCount, playlistCount, topArtists, topTracks } =
 		data;
