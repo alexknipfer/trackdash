@@ -17,7 +17,10 @@ export const Route = createFileRoute('/_protected/dashboard/recent')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		await context.queryClient.ensureQueryData(recentlyPlayedQuery());
+		await context.queryClient.query({
+			...recentlyPlayedQuery(),
+			staleTime: 'static'
+		});
 	},
 	head: () => ({
 		meta: [{ title: 'Recently played · trackdash' }]

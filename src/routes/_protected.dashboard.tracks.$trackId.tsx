@@ -37,7 +37,10 @@ export const Route = createFileRoute('/_protected/dashboard/tracks/$trackId')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context, params }) =>
-		context.queryClient.ensureQueryData(trackQuery(params.trackId)),
+		context.queryClient.query({
+			...trackQuery(params.trackId),
+			staleTime: 'static'
+		}),
 	head: ({ loaderData }) => ({
 		meta: [{ title: `${loaderData?.track.name ?? 'Track'} · trackdash` }]
 	}),

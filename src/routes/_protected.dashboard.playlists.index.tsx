@@ -20,9 +20,10 @@ export const Route = createFileRoute('/_protected/dashboard/playlists/')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		const first = await context.queryClient.ensureQueryData(
-			playlistsFirstPageQuery()
-		);
+		const first = await context.queryClient.query({
+			...playlistsFirstPageQuery(),
+			staleTime: 'static'
+		});
 
 		return { first };
 	},

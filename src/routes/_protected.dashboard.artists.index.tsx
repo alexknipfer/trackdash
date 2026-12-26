@@ -27,7 +27,10 @@ export const Route = createFileRoute('/_protected/dashboard/artists/')({
 	// switches are read below the tabs from the query cache.
 	loader: async ({ context, location }) => {
 		const { time_range } = artistsSearchSchema.parse(location.search);
-		await context.queryClient.ensureQueryData(topArtistsQuery(time_range));
+		await context.queryClient.query({
+			...topArtistsQuery(time_range),
+			staleTime: 'static'
+		});
 	},
 	head: () => ({
 		meta: [{ title: 'Top artists · trackdash' }]

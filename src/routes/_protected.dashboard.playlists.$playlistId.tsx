@@ -30,10 +30,14 @@ export const Route = createFileRoute(
 	pendingMinMs: 300,
 	loader: async ({ context, params }) => {
 		const [playlist, firstTracks] = await Promise.all([
-			context.queryClient.ensureQueryData(playlistQuery(params.playlistId)),
-			context.queryClient.ensureQueryData(
-				playlistTracksFirstPageQuery(params.playlistId)
-			)
+			context.queryClient.query({
+				...playlistQuery(params.playlistId),
+				staleTime: 'static'
+			}),
+			context.queryClient.query({
+				...playlistTracksFirstPageQuery(params.playlistId),
+				staleTime: 'static'
+			})
 		]);
 
 		return { firstTracks, playlist };

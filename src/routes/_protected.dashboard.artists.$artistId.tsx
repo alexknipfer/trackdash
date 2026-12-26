@@ -32,7 +32,10 @@ export const Route = createFileRoute('/_protected/dashboard/artists/$artistId')(
 		pendingMs: 150,
 		pendingMinMs: 300,
 		loader: async ({ context, params }) =>
-			context.queryClient.ensureQueryData(artistQuery(params.artistId)),
+			context.queryClient.query({
+				...artistQuery(params.artistId),
+				staleTime: 'static'
+			}),
 		head: ({ loaderData }) => ({
 			meta: [
 				{

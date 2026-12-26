@@ -25,7 +25,10 @@ export const Route = createFileRoute('/_protected/dashboard/profile')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		await context.queryClient.ensureQueryData(accountSummaryQuery());
+		await context.queryClient.query({
+			...accountSummaryQuery(),
+			staleTime: 'static'
+		});
 	},
 	head: () => ({
 		meta: [{ title: 'Profile · trackdash' }]
