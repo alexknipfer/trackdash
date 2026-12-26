@@ -33,7 +33,7 @@ function ProtectedLayout() {
 			</a>
 			<AppHeader user={user} />
 			<main
-				className="mx-auto w-full max-w-[1180px] px-4 pt-[1.35rem] pb-[calc(13rem+env(safe-area-inset-bottom,0px))] md:px-7 md:pt-8 md:pb-32 lg:px-9 lg:pt-[2.4rem]"
+				className="mx-auto w-full max-w-[1240px] px-4 pt-[1.35rem] pb-[calc(13rem+env(safe-area-inset-bottom,0px))] md:px-7 md:pt-8 md:pb-32 lg:px-9 lg:pt-[2.4rem]"
 				id="main"
 			>
 				<Outlet />

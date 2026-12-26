@@ -12,7 +12,7 @@ type Props = {
 
 export function AppHeader({ user }: Props) {
 	return (
-		<div className="sticky top-0 z-40 mx-auto w-full max-w-[1240px] px-4 pt-3 md:px-6 md:pt-5">
+		<div className="sticky top-0 z-40 mx-auto w-full max-w-[1240px] px-4 pt-3 md:px-7 md:pt-5 lg:px-9">
 			<header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
 				<GlassChrome
 					aria-label="trackdash home"
