@@ -2,6 +2,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { ListMusic } from 'lucide-react';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
+import { CardGrid } from '#/components/card-grid';
 import { EmptyState } from '#/components/empty-state';
 import { RouteError } from '#/components/error-state';
 import { PageHeader } from '#/components/page-header';
@@ -19,9 +20,10 @@ export const Route = createFileRoute('/_protected/dashboard/playlists/')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		const first = await context.queryClient.ensureQueryData(
-			playlistsFirstPageQuery()
-		);
+		const first = await context.queryClient.query({
+			...playlistsFirstPageQuery(),
+			staleTime: 'static'
+		});
 
 		return { first };
 	},
@@ -46,8 +48,8 @@ function PlaylistsPage() {
 			}
 		});
 
-	const playlists = data?.pages.flatMap((page) => page.items) ?? [];
-	const total = data?.pages[0]?.total ?? 0;
+	const playlists = data.pages.flatMap((page) => page.items);
+	const total = data.pages[0].total;
 	const ambient = playlists
 		.slice(0, 3)
 		.flatMap((playlist) => playlist.images.slice(-1));
@@ -64,7 +66,7 @@ function PlaylistsPage() {
 
 				{playlists.length > 0 ? (
 					<>
-						<div className="playlist-grid">
+						<CardGrid columns={5}>
 							{playlists.map((playlist) => (
 								<PlaylistCard key={playlist.id} playlist={playlist} />
 							))}
@@ -76,7 +78,7 @@ function PlaylistsPage() {
 										<Skeleton className="h-2.5 w-1/2" />
 									</div>
 								))}
-						</div>
+						</CardGrid>
 
 						<div className="flex justify-center pt-2">
 							{hasNextPage ? (

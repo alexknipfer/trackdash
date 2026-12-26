@@ -12,7 +12,7 @@ export function Progress({
 	className,
 	...props
 }: StringClassName<ComponentProps<typeof UIProgress>>) {
-	return <UIProgress className={cn('ui-progress', className)} {...props} />;
+	return <UIProgress className={className} {...props} />;
 }
 
 export function ProgressTrack({
@@ -21,7 +21,10 @@ export function ProgressTrack({
 }: StringClassName<ComponentProps<typeof UIProgressTrack>>) {
 	return (
 		<UIProgressTrack
-			className={cn('ui-progress__track', className)}
+			className={cn(
+				'overflow-hidden w-full h-[3px] rounded-pill bg-[color-mix(in_srgb,var(--foreground)_14%,transparent)] data-[indeterminate]:relative',
+				className
+			)}
 			{...props}
 		/>
 	);
@@ -33,7 +36,10 @@ export function ProgressIndicator({
 }: StringClassName<ComponentProps<typeof UIProgressIndicator>>) {
 	return (
 		<UIProgressIndicator
-			className={cn('ui-progress__indicator', className)}
+			className={cn(
+				'h-full rounded-[inherit] bg-[var(--accent)] transition-[width] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[indeterminate]:w-[35%] data-[indeterminate]:animate-progress-sweep',
+				className
+			)}
 			{...props}
 		/>
 	);

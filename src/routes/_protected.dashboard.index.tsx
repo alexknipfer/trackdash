@@ -1,7 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import {
-	ArrowUpRight,
 	Disc3,
 	ExternalLink,
 	ListMusic,
@@ -14,8 +13,10 @@ import { SpotifyMark } from '#/components/brand/spotify-mark';
 import { EmptyState } from '#/components/empty-state';
 import { RouteError } from '#/components/error-state';
 import { GlassPanel } from '#/components/glass-panel';
+import { HeroPanel } from '#/components/hero-panel';
 import { PageHeader } from '#/components/page-header';
 import { OverviewSkeleton } from '#/components/page-skeletons';
+import { SectionHeading, SectionLink } from '#/components/section-heading';
 import { StatTile } from '#/components/stat-tile';
 import { TrackRow } from '#/components/track-row';
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
@@ -32,7 +33,10 @@ export const Route = createFileRoute('/_protected/dashboard/')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		await context.queryClient.ensureQueryData(dashboardQuery());
+		await context.queryClient.query({
+			...dashboardQuery(),
+			staleTime: 'static'
+		});
 	},
 	head: () => ({
 		meta: [{ title: 'Overview · trackdash' }]
@@ -43,11 +47,7 @@ export const Route = createFileRoute('/_protected/dashboard/')({
 });
 
 function OverviewPage() {
-	const { data } = useQuery(dashboardQuery());
-
-	if (!data) {
-		return <OverviewSkeleton />;
-	}
+	const { data } = useSuspenseQuery(dashboardQuery());
 
 	const { profile, followingCount, playlistCount, topArtists, topTracks } =
 		data;
@@ -73,7 +73,7 @@ function OverviewPage() {
 				/>
 
 				<GlassPanel className="overflow-hidden" radius="hero">
-					<div className="hero-panel">
+					<HeroPanel>
 						<Avatar className="size-20 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.6)] sm:size-24">
 							{avatar ? <AvatarImage src={avatar} alt="" /> : null}
 							<AvatarFallback>{getInitials(name)}</AvatarFallback>
@@ -116,10 +116,10 @@ function OverviewPage() {
 								</Button>
 							</div>
 						</div>
-					</div>
+					</HeroPanel>
 				</GlassPanel>
 
-				<div className="stat-grid">
+				<div className="grid grid-cols-2 gap-[0.7rem] sm:grid-cols-4">
 					<StatTile
 						icon={UsersRound}
 						label="Followers"
@@ -137,23 +137,16 @@ function OverviewPage() {
 					/>
 					<StatTile icon={Disc3} label="Top genre" value={topGenres} />
 				</div>
-
-				<div className="grid gap-4 lg:grid-cols-2">
+				<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 					<GlassPanel className="pb-2">
-						<div className="section-heading">
-							<h2>Top artists</h2>
-							<Link
-								className="section-link"
+						<SectionHeading title="Top artists">
+							<SectionLink
 								search={{ time_range: 'long_term' }}
 								to="/dashboard/artists"
 							>
 								See all
-								<ArrowUpRight
-									aria-hidden="true"
-									className="ml-1 inline size-3"
-								/>
-							</Link>
-						</div>
+							</SectionLink>
+						</SectionHeading>
 						<div className="px-2">
 							{topArtists.length > 0 ? (
 								topArtists
@@ -177,20 +170,14 @@ function OverviewPage() {
 					</GlassPanel>
 
 					<GlassPanel className="pb-2">
-						<div className="section-heading">
-							<h2>Top tracks</h2>
-							<Link
-								className="section-link"
+						<SectionHeading title="Top tracks">
+							<SectionLink
 								search={{ time_range: 'long_term' }}
 								to="/dashboard/tracks"
 							>
 								See all
-								<ArrowUpRight
-									aria-hidden="true"
-									className="ml-1 inline size-3"
-								/>
-							</Link>
-						</div>
+							</SectionLink>
+						</SectionHeading>
 						<div className="px-2">
 							{topTracks.length > 0 ? (
 								topTracks

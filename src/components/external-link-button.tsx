@@ -1,5 +1,10 @@
 import { ExternalLink } from 'lucide-react';
 import {
+	buttonBase,
+	buttonSizes,
+	buttonVariants
+} from '#/components/ui/button';
+import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger
@@ -20,7 +25,10 @@ export function ExternalLinkButton({ href, label, className }: Props) {
 					<a
 						aria-label={label}
 						className={cn(
-							'ui-btn ui-btn--ghost ui-btn--icon-sm bg-[var(--glass-fill-strong)] text-[var(--foreground)] backdrop-blur-md',
+							buttonBase,
+							buttonVariants.ghost,
+							buttonSizes['icon-sm'],
+							'bg-[var(--glass-fill-strong)] text-[var(--foreground)] backdrop-blur-md',
 							className
 						)}
 						href={href}

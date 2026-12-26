@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import {
 	ArrowLeft,
@@ -16,6 +16,7 @@ import { SpotifyMark } from '#/components/brand/spotify-mark';
 import { AudioFeaturesRadar } from '#/components/charts/audio-features-radar';
 import { RouteError } from '#/components/error-state';
 import { GlassPanel } from '#/components/glass-panel';
+import { HeroPanel } from '#/components/hero-panel';
 import { DetailPageSkeleton } from '#/components/page-skeletons';
 import { StatTile } from '#/components/stat-tile';
 import { Button } from '#/components/ui/button';
@@ -36,7 +37,10 @@ export const Route = createFileRoute('/_protected/dashboard/tracks/$trackId')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context, params }) =>
-		context.queryClient.ensureQueryData(trackQuery(params.trackId)),
+		context.queryClient.query({
+			...trackQuery(params.trackId),
+			staleTime: 'static'
+		}),
 	head: ({ loaderData }) => ({
 		meta: [{ title: `${loaderData?.track.name ?? 'Track'} · trackdash` }]
 	}),
@@ -48,11 +52,7 @@ export const Route = createFileRoute('/_protected/dashboard/tracks/$trackId')({
 function TrackDetailPage() {
 	const { trackId } = Route.useParams();
 	const { time_range } = Route.useSearch();
-	const { data } = useQuery(trackQuery(trackId));
-
-	if (!data) {
-		return <DetailPageSkeleton />;
-	}
+	const { data } = useSuspenseQuery(trackQuery(trackId));
 
 	const { track, audioFeatures } = data;
 	const cover = getImageBySize(track.album.images, 640);
@@ -74,7 +74,7 @@ function TrackDetailPage() {
 				</Link>
 
 				<GlassPanel radius="hero">
-					<div className="hero-panel">
+					<HeroPanel>
 						{cover ? (
 							<img
 								alt={`${track.album.name} cover`}
@@ -133,7 +133,7 @@ function TrackDetailPage() {
 								</Button>
 							</div>
 						</div>
-					</div>
+					</HeroPanel>
 				</GlassPanel>
 
 				<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">

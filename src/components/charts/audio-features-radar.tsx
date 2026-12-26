@@ -51,7 +51,7 @@ export function AudioFeaturesRadar({ audioFeatures, className }: Props) {
 	const values = features.map((feature) =>
 		readFeature(audioFeatures, feature.key)
 	);
-	const shape = values
+	const filled = values
 		.map((value, index) => {
 			const point = pointFor(index, value);
 			return `${point.x.toFixed(2)},${point.y.toFixed(2)}`;
@@ -70,10 +70,10 @@ export function AudioFeaturesRadar({ audioFeatures, className }: Props) {
 			</figcaption>
 
 			<div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] sm:items-center">
-				<div className="radar">
+				<div className="grid place-items-center">
 					<svg
 						aria-hidden="true"
-						className="radar__svg"
+						className="h-auto w-full max-w-[22rem] overflow-visible"
 						role="presentation"
 						viewBox={`0 0 ${size} ${size}`}
 						xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ export function AudioFeaturesRadar({ audioFeatures, className }: Props) {
 
 						{gridSteps.map((step) => (
 							<polygon
-								className="radar__grid"
+								className="[fill:none] [stroke:color-mix(in_srgb,var(--foreground)_16%,transparent)] [stroke-width:0.8]"
 								key={step}
 								points={polygonFor(step)}
 							/>
@@ -110,7 +110,7 @@ export function AudioFeaturesRadar({ audioFeatures, className }: Props) {
 							const point = pointFor(index, 1);
 							return (
 								<line
-									className="radar__axis"
+									className="[stroke:color-mix(in_srgb,var(--foreground)_12%,transparent)] [stroke-width:0.8]"
 									key={feature.key}
 									x1={center}
 									x2={point.x}
@@ -121,16 +121,16 @@ export function AudioFeaturesRadar({ audioFeatures, className }: Props) {
 						})}
 
 						<polygon
-							className="radar__polygon radar__shape"
+							className="[transform-box:fill-box] origin-center animate-radar-grow [stroke:var(--accent)] [stroke-width:1.6] [stroke-linejoin:round]"
 							fill="url(#trackdash-radar-fill)"
-							points={shape}
+							points={filled}
 						/>
 
 						{values.map((value, index) => {
 							const point = pointFor(index, value);
 							return (
 								<circle
-									className="radar__dot"
+									className="[fill:var(--accent)]"
 									key={features[index].key}
 									r={2.4}
 									cx={point.x}
@@ -150,7 +150,7 @@ export function AudioFeaturesRadar({ audioFeatures, className }: Props) {
 
 							return (
 								<text
-									className="radar__label"
+									className="[fill:var(--muted-foreground)] font-sans text-[8.5px] font-semibold tracking-[0.02em] capitalize"
 									dominantBaseline="middle"
 									key={feature.key}
 									textAnchor={anchor}
@@ -184,7 +184,7 @@ export function AudioFeaturesRadar({ audioFeatures, className }: Props) {
 				</ul>
 			</div>
 
-			<ul className="visually-hidden">
+			<ul className="sr-only">
 				{features.map((feature, index) => (
 					<li key={feature.key}>
 						{feature.label}: {Math.round(values[index] * 100)} percent

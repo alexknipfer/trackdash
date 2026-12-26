@@ -1,13 +1,16 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowLeft, Disc3, Headphones, TrendingUp } from 'lucide-react';
 import { z } from 'zod';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
 import { SpotifyMark } from '#/components/brand/spotify-mark';
+import { Chip, ChipRow } from '#/components/chip';
 import { EmptyState } from '#/components/empty-state';
 import { RouteError } from '#/components/error-state';
 import { GlassPanel } from '#/components/glass-panel';
+import { HeroPanel } from '#/components/hero-panel';
 import { DetailPageSkeleton } from '#/components/page-skeletons';
+import { SectionHeading } from '#/components/section-heading';
 import { StatTile } from '#/components/stat-tile';
 import { TrackRow } from '#/components/track-row';
 import { Button } from '#/components/ui/button';
@@ -29,7 +32,10 @@ export const Route = createFileRoute('/_protected/dashboard/artists/$artistId')(
 		pendingMs: 150,
 		pendingMinMs: 300,
 		loader: async ({ context, params }) =>
-			context.queryClient.ensureQueryData(artistQuery(params.artistId)),
+			context.queryClient.query({
+				...artistQuery(params.artistId),
+				staleTime: 'static'
+			}),
 		head: ({ loaderData }) => ({
 			meta: [
 				{
@@ -46,11 +52,7 @@ export const Route = createFileRoute('/_protected/dashboard/artists/$artistId')(
 function ArtistDetailPage() {
 	const { artistId } = Route.useParams();
 	const { time_range } = Route.useSearch();
-	const { data } = useQuery(artistQuery(artistId));
-
-	if (!data) {
-		return <DetailPageSkeleton circular />;
-	}
+	const { data } = useSuspenseQuery(artistQuery(artistId));
 
 	const { artist, topTracks } = data;
 	const image = getImageBySize(artist.images, 640);
@@ -71,7 +73,7 @@ function ArtistDetailPage() {
 				</Link>
 
 				<GlassPanel radius="hero">
-					<div className="hero-panel">
+					<HeroPanel>
 						{image ? (
 							<img
 								alt={`${artist.name} portrait`}
@@ -92,17 +94,15 @@ function ArtistDetailPage() {
 								{artist.name}
 							</h1>
 
-							<div className="chip-row mt-3">
+							<ChipRow className="mt-3">
 								{artist.genres.length > 0 ? (
-									artist.genres.slice(0, 5).map((genre) => (
-										<span className="chip" key={genre}>
-											{genre}
-										</span>
-									))
+									artist.genres
+										.slice(0, 5)
+										.map((genre) => <Chip key={genre}>{genre}</Chip>)
 								) : (
-									<span className="chip">No genres listed</span>
+									<Chip>No genres listed</Chip>
 								)}
-							</div>
+							</ChipRow>
 
 							<div className="mt-4">
 								<Button
@@ -121,7 +121,7 @@ function ArtistDetailPage() {
 								</Button>
 							</div>
 						</div>
-					</div>
+					</HeroPanel>
 				</GlassPanel>
 
 				<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -148,12 +148,11 @@ function ArtistDetailPage() {
 				</div>
 
 				<GlassPanel className="pb-2">
-					<div className="section-heading">
-						<h2>Top tracks</h2>
+					<SectionHeading title="Top tracks">
 						<p className="text-[0.75rem] text-[var(--muted-foreground)]">
 							Popular with listeners
 						</p>
-					</div>
+					</SectionHeading>
 					<div className="px-2">
 						{tracks.length > 0 ? (
 							tracks

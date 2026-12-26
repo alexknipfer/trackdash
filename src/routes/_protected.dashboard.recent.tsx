@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { createFileRoute, useHydrated } from '@tanstack/react-router';
 import { Clock3 } from 'lucide-react';
 import { useMemo } from 'react';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
@@ -9,7 +9,6 @@ import { GlassPanel } from '#/components/glass-panel';
 import { PageHeader } from '#/components/page-header';
 import { ListPageSkeleton } from '#/components/page-skeletons';
 import { TrackRow } from '#/components/track-row';
-import { useHydrated } from '#/hooks/use-hydrated';
 import { formatLongDate } from '#/lib/format';
 import { recentlyPlayedQuery } from '#/lib/spotify/queries';
 import type { SpotifyRecentlyPlayed } from '#/types/spotify';
@@ -18,7 +17,10 @@ export const Route = createFileRoute('/_protected/dashboard/recent')({
 	pendingMs: 150,
 	pendingMinMs: 300,
 	loader: async ({ context }) => {
-		await context.queryClient.ensureQueryData(recentlyPlayedQuery());
+		await context.queryClient.query({
+			...recentlyPlayedQuery(),
+			staleTime: 'static'
+		});
 	},
 	head: () => ({
 		meta: [{ title: 'Recently played · trackdash' }]
@@ -97,8 +99,8 @@ function filterPlayable(items: SpotifyRecentlyPlayed[]) {
 
 function RecentPage() {
 	const hydrated = useHydrated();
-	const { data } = useQuery(recentlyPlayedQuery());
-	const items = filterPlayable(data?.items ?? []);
+	const { data } = useSuspenseQuery(recentlyPlayedQuery());
+	const items = filterPlayable(data.items);
 	const groups = useMemo(
 		() => (hydrated ? groupByDay(items) : []),
 		[hydrated, items]

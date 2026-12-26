@@ -1,3 +1,4 @@
+import { CardGrid } from '#/components/card-grid';
 import { GlassPanel } from '#/components/glass-panel';
 import { Skeleton, SkeletonCircle, SkeletonText } from '#/components/skeleton';
 
@@ -96,7 +97,7 @@ export function GridPageSkeleton({
 					<Skeleton className="h-9 w-64 max-w-full" />
 				</div>
 			)}
-			<div className="track-grid">
+			<CardGrid>
 				{Array.from({ length: count }, (_, index) => (
 					<div className="flex flex-col items-center gap-2" key={index}>
 						<Skeleton
@@ -112,7 +113,7 @@ export function GridPageSkeleton({
 						<Skeleton className="h-2.5 w-1/2" />
 					</div>
 				))}
-			</div>
+			</CardGrid>
 		</div>
 	);
 }
