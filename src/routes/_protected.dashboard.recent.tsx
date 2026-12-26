@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useHydrated } from '@tanstack/react-router';
 import { Clock3 } from 'lucide-react';
 import { useMemo } from 'react';
@@ -99,8 +99,8 @@ function filterPlayable(items: SpotifyRecentlyPlayed[]) {
 
 function RecentPage() {
 	const hydrated = useHydrated();
-	const { data } = useQuery(recentlyPlayedQuery());
-	const items = filterPlayable(data?.items ?? []);
+	const { data } = useSuspenseQuery(recentlyPlayedQuery());
+	const items = filterPlayable(data.items);
 	const groups = useMemo(
 		() => (hydrated ? groupByDay(items) : []),
 		[hydrated, items]

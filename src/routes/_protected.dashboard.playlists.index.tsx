@@ -48,8 +48,8 @@ function PlaylistsPage() {
 			}
 		});
 
-	const playlists = data?.pages.flatMap((page) => page.items) ?? [];
-	const total = data?.pages[0]?.total ?? 0;
+	const playlists = data.pages.flatMap((page) => page.items);
+	const total = data.pages[0].total;
 	const ambient = playlists
 		.slice(0, 3)
 		.flatMap((playlist) => playlist.images.slice(-1));

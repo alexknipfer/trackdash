@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { LogOut, Monitor, Moon, Sun } from 'lucide-react';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
@@ -46,12 +46,8 @@ const themeOptions = [
 
 function ProfilePage() {
 	const navigate = useNavigate();
-	const { data } = useQuery(accountSummaryQuery());
+	const { data } = useSuspenseQuery(accountSummaryQuery());
 	const { mode, resolvedTheme, setTheme } = useTheme();
-
-	if (!data) {
-		return <DetailPageSkeleton circular />;
-	}
 
 	const { profile, followingCount, playlistCount, topGenres } = data;
 	const name = profile.display_name?.trim() || 'Spotify listener';

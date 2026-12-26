@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import {
 	ArrowLeft,
@@ -52,11 +52,7 @@ export const Route = createFileRoute('/_protected/dashboard/tracks/$trackId')({
 function TrackDetailPage() {
 	const { trackId } = Route.useParams();
 	const { time_range } = Route.useSearch();
-	const { data } = useQuery(trackQuery(trackId));
-
-	if (!data) {
-		return <DetailPageSkeleton />;
-	}
+	const { data } = useSuspenseQuery(trackQuery(trackId));
 
 	const { track, audioFeatures } = data;
 	const cover = getImageBySize(track.album.images, 640);

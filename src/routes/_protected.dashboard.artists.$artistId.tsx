@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowLeft, Disc3, Headphones, TrendingUp } from 'lucide-react';
 import { z } from 'zod';
@@ -52,11 +52,7 @@ export const Route = createFileRoute('/_protected/dashboard/artists/$artistId')(
 function ArtistDetailPage() {
 	const { artistId } = Route.useParams();
 	const { time_range } = Route.useSearch();
-	const { data } = useQuery(artistQuery(artistId));
-
-	if (!data) {
-		return <DetailPageSkeleton circular />;
-	}
+	const { data } = useSuspenseQuery(artistQuery(artistId));
 
 	const { artist, topTracks } = data;
 	const image = getImageBySize(artist.images, 640);

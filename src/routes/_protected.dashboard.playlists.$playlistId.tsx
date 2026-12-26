@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowLeft, ListMusic, Music2 } from 'lucide-react';
 import { AmbientBackdrop } from '#/components/ambient-backdrop';
@@ -52,11 +52,8 @@ export const Route = createFileRoute(
 
 function PlaylistDetailPage() {
 	const { playlistId } = Route.useParams();
-	const { firstTracks, playlist: initialPlaylist } = Route.useLoaderData();
-	const { data: playlist = initialPlaylist } = useQuery({
-		...playlistQuery(playlistId),
-		initialData: initialPlaylist
-	});
+	const { firstTracks } = Route.useLoaderData();
+	const { data: playlist } = useSuspenseQuery(playlistQuery(playlistId));
 
 	const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
 		useInfiniteQuery({
@@ -69,7 +66,7 @@ function PlaylistDetailPage() {
 
 	const cover = getImageBySize(playlist.images, 640);
 	const description = stripHtml(playlist.description);
-	const tracks = (data?.pages ?? [])
+	const tracks = data.pages
 		.flatMap((page) => page.items)
 		.flatMap((item) => (item.track ? [item.track] : []));
 	const owner = playlist.owner.display_name || 'Spotify';

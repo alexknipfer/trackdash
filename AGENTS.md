@@ -120,7 +120,8 @@ Rules:
 - `getDashboardData` and `getAccountSummary` use `Promise.all` to avoid waterfalls.
 - `SpotifyApiError` carries `status` and `code`. A 401 surfaces a reconnect message; audio-features 403/404 return `null`.
 - Query options live in `queries.ts`. Use stable tuple keys.
-- Loaders call `context.queryClient.ensureQueryData(...)`. Detail loaders return the data so `head` can use it.
+- Loaders call `context.queryClient.query({ ...query, staleTime: 'static' })`, the v5 replacement for the deprecated cache-ensure method. Detail loaders return the data so `head` can use it.
+- Loader-backed components read the same key with `useSuspenseQuery`, so query data is never `undefined`. Client-only reads (`now-playing`, `profile-menu`) stay `useQuery`; the artists/tracks index range tabs use a nested `<Suspense>` so a range switch keeps the tab bar.
 - Infinite pages: loader fetches page 0, component passes `initialData: { pages: [first], pageParams: [0] }`. “Load more” is a ui-sdk Button whose `onClick` returns `fetchNextPage()`.
 - Never log tokens or full Spotify payloads.
 - Session-dependent Spotify work runs only through server functions.
